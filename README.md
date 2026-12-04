@@ -5,6 +5,8 @@ Serve [Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw](https://huggingface.co/Mia-Ai
 experts, top-8) — on a **single 512 GB Apple M5 Ultra Mac Studio** with TensorFold's native Metal engine and
 [IncoAI's GLM-5.3 DFlash2](https://huggingface.co/incoai/GLM-5.3-DFlash2) speculative drafter.
 
+- **Speed (single stream):** **40–65 tok/s** with DFlash2 (~2–3.2x over **20 tok/s** undrafted): 59–65 tok/s
+  steady-state on longer thinking-on replies, 40–48 tok/s on short thinking-off code/JSON/math.
 - **Context:** the full **1,048,576-token** window (FP8 E4M3 KV cache + FP8 DSA indexer cache).
 - **Concurrency:** 2 concurrent streams by default (`parallel = 2`, engine supports up to 16), plus 16 GiB of kept
   prompt states (`--prompt-cache-gib 16`).
@@ -115,9 +117,14 @@ serving `Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw@2864dc21` + `incoai/GLM-5.3-
 same forward/kernel path as `84525b3cc`):
 
 - **Resident memory:** ~352 GiB RSS (68.8% of 512 GB) with 1M context x 2 streams and DFlash2 loaded.
-- **Drafting speedup (`quality.suite` `drafts`, 12 prompts):** **37 tok/s drafted vs 20 tok/s undrafted** (~1.85x),
-  9/12 byte-identical to undrafted (the 3 divergences are coherent late-reply FP rounding tie-breaks after chars 411,
-  568, and 971).
+- **Single-stream decode speed (DFlash2 vs 20 tok/s undrafted):**
+  - **Steady-state / longer thinking-on replies:** **65.0 tok/s** decode (**64.2 tok/s** end-to-end, 1,309 tokens in
+    20.4 s, TTFT 0.26 s cached); **~59 tok/s** end-to-end on a shorter 271-token reply (4.6 s wall).
+  - **Short thinking-off prompts (`quality.suite` `drafts`, 12 prompts, 61–300 tokens, wall time incl. cold TTFT):**
+    **37 tok/s** overall mean (**24.2–47.9 tok/s**) vs **20.0–20.7 tok/s** undrafted (~1.85x), with **40–48 tok/s** on
+    code/structured/JSON/math (Python 47.9, haiku+breakdown 45.3, JSON 42.0, math 40.4 / 39.8) and 24.2–31.4 tok/s on
+    short creative prose. 9/12 replies were byte-identical to undrafted (the 3 divergences are coherent late-reply FP
+    rounding tie-breaks after chars 411, 568, and 971).
 - **Preliminary quality suite checks (run `20261204-035636-dsv41-quality`, greedy, thinking off unless noted):**
 
 | Check | Result | Notes |
