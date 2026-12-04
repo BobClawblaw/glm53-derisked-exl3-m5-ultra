@@ -1,0 +1,25 @@
+{
+ "name": "gsm8k",
+ "score": 0.972,
+ "cases": 250,
+ "passed": 243,
+ "seconds": 873.0495853424072,
+ "notes": [
+  "misses at [89, 93, 119, 128, 135, 184, 209]"
+ ],
+ "details": {
+  "n": 250,
+  "thinking": false,
+  "max_tokens": 1024,
+  "misses": [
+   89,
+   93,
+   119,
+   128,
+   135,
+   184,
+   209
+  ],
+  "truncated": 0
+ }
+}

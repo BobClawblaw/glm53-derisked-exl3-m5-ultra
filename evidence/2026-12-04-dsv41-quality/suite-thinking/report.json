@@ -1,0 +1,45 @@
+{
+ "url": "http://127.0.0.1:8888",
+ "model": "glm-5.3-derisked-cyber",
+ "results": [
+  {
+   "name": "gsm8k",
+   "score": 0.98,
+   "cases": 250,
+   "passed": 245,
+   "seconds": 5842.4560170173645,
+   "notes": [
+    "misses at [12, 102, 119, 162, 187]",
+    "2 replies cut at max_tokens 50176 (at [119, 162])"
+   ],
+   "details": {
+    "n": 250,
+    "thinking": true,
+    "max_tokens": 50176,
+    "misses": [
+     12,
+     102,
+     119,
+     162,
+     187
+    ],
+    "truncated": 2
+   }
+  },
+  {
+   "name": "ifeval",
+   "score": 0.7066666666666667,
+   "cases": 150,
+   "passed": 106,
+   "seconds": 2578.72837805748,
+   "notes": [
+    "loose 106/150, strict 99/150, 150 covered prompts"
+   ],
+   "details": {
+    "strict": 99,
+    "loose": 106,
+    "n": 150
+   }
+  }
+ ]
+}

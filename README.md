@@ -5,16 +5,18 @@ Serve [Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw](https://huggingface.co/Mia-Ai
 experts, top-8) — on a **single 512 GB Apple M5 Ultra Mac Studio** with TensorFold's native Metal engine and
 [IncoAI's GLM-5.3 DFlash2](https://huggingface.co/incoai/GLM-5.3-DFlash2) speculative drafter.
 
-- **Speed (single stream):** **40–65 tok/s** with DFlash2 (~2–3.2x over **20 tok/s** undrafted): 59–65 tok/s
-  steady-state on longer thinking-on replies, 40–48 tok/s on short thinking-off code/JSON/math.
+- **Speed:** **30–49 tok/s** single-stream on the 256-token thinking-off decode ruler (**29.8** prose / **43.0** code /
+  **40.2** structured / **49.1** list, TTFT **0.07 s**), up to **69.2 tok/s** aggregate at 2 concurrent streams (TTFT
+  **0.10 s**), and **59–65 tok/s** steady-state on longer thinking-on replies (~2–3.2x over **20 tok/s** undrafted).
+  Cold 6.5K-token prompt prefill runs at **166.5 tok/s** (cached Turn 2 TTFT **0.34 s**).
 - **Context:** the full **1,048,576-token** window (FP8 E4M3 KV cache + FP8 DSA indexer cache).
 - **Concurrency:** 2 concurrent streams by default (`parallel = 2`, engine supports up to 16), plus 16 GiB of kept
   prompt states (`--prompt-cache-gib 16`).
 - **Drafter:** native Metal DFlash2 (`incoai/GLM-5.3-DFlash2`, Apache-2.0, 6 layers, block size 8, 6 hidden-state taps,
   CPU-resident BF16 candidate selector codebooks), proposing up to 7 tokens per step.
 - **Engine:** the [`glm53-exl3-metal-single`](https://github.com/BobClawblaw/TensorFold/tree/glm53-exl3-metal-single)
-  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `6400206fd` (based on
-  upstream [ashhart/TensorFold](https://github.com/ashhart/TensorFold) `fabe4c2fb`).
+  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `66f66383d` (based on
+  upstream [ashhart/TensorFold](https://github.com/ashhart/TensorFold) `2c4ea0592`).
 - **API:** OpenAI-compatible (`/v1/chat/completions`, `/v1/models`) and Anthropic-compatible (`/v1/messages`) on port
   `8888`, model `glm-5.3-derisked-cyber`.
 
@@ -67,7 +69,7 @@ Other commands:
 |---|---|
 | `python3 -m mac validate` | checks `recipe.toml` + `local.toml` + env overrides without touching disk or network |
 | `python3 -m mac download` | downloads the pinned target EXL3 checkpoint and DFlash2 drafter (verifies DFlash2 SHA-256) |
-| `python3 -m mac build` | creates a detached worktree/clone at `6400206fd` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
+| `python3 -m mac build` | creates a detached worktree/clone at `66f66383d` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
 | `python3 -m mac up` | checks wired ceiling + free memory, ensures weights & binary, starts the server and waits for `/v1/models` |
 | `python3 -m mac status` | prints pid, `iogpu.wired_limit_mb`, available memory, and served model IDs |
 | `python3 -m mac logs [-n 40]` | tails the server log |
@@ -84,8 +86,8 @@ PROFILE=reference python3 -m mac up
 
 ## What the TensorFold branch adds (`glm53-exl3-metal-single`)
 
-Upstream TensorFold's `glm_dsa` family (`fabe4c2fb`) runs GLM-5.3 in EXLR8 format across a two-Mac pair (`--speed-up`).
-The pinned branch (`6400206fd`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
+Upstream TensorFold's `glm_dsa` family (`2c4ea0592`) runs GLM-5.3 in EXLR8 format across a two-Mac pair (`--speed-up`).
+The pinned branch (`66f66383d`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
 
 - **Zero-double-cache EXL3 shard loader (`weights_exl3.zig`):** opens the 49 `.safetensors` shards with `F_NOCACHE` and
   evicts stale file-cache pages via `msync`, streaming directly into Metal buffers so macOS never duplicates 392 GiB in
@@ -109,41 +111,60 @@ The pinned branch (`6400206fd`) extends `families/glm_dsa` to serve HF EXL3 4 bp
   `Reasoning Effort: Low` + `<think></think>` instead of a contradictory `Max` + empty think block unless the request
   explicitly names another effort.
 
-## Preliminary measured results
+## Measured results
 
 Measured on one **Mac Studio M5 Ultra (80-core GPU, 512 GB unified memory, macOS 27.2.1)** with `iogpu.wired_limit_mb=491520`,
 serving `Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw@2864dc21` + `incoai/GLM-5.3-DFlash2@8f02251d`,
-`--context 1048576 --parallel 2 --prompt-cache-gib 16 --temperature 0`, TensorFold `glm53-exl3-metal-single` (`3bcfd400d`,
-same forward/kernel path as `6400206fd`):
+`--context 1048576 --parallel 2 --prompt-cache-gib 16 --temperature 0`, TensorFold `glm53-exl3-metal-single`
+(`6400206fd`, same forward/kernel path as `66f66383d`). Full scrubbed JSON outputs live under
+[`evidence/2026-12-04-dsv41-speed/`](evidence/2026-12-04-dsv41-speed/) and
+[`evidence/2026-12-04-dsv41-quality/`](evidence/2026-12-04-dsv41-quality/).
+
+### Decode ruler (`dsv41-speed`, thinking off, greedy, 256-token replies)
+
+Aggregate tok/s (per-stream tok/s in parentheses) from [`evidence/2026-12-04-dsv41-speed/ruler-streams.json`](evidence/2026-12-04-dsv41-speed/ruler-streams.json):
+
+| Streams | Prose | Code | Structured | List | First token |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 29.8 (29.8) | 43.0 (43.0) | 40.2 (40.2) | 49.1 (49.1) | 0.07 s |
+| 2 | 34.7 (17.4) | 41.7 (20.8) | 36.5 (18.2) | 69.2 (34.6) | 0.10 s |
 
 - **Resident memory:** ~352 GiB RSS (68.8% of 512 GB) with 1M context x 2 streams and DFlash2 loaded.
-- **Single-stream decode speed (DFlash2 vs 20 tok/s undrafted):**
-  - **Steady-state / longer thinking-on replies:** **65.0 tok/s** decode (**64.2 tok/s** end-to-end, 1,309 tokens in
-    20.4 s, TTFT 0.26 s cached); **~59 tok/s** end-to-end on a shorter 271-token reply (4.6 s wall).
-  - **Short thinking-off prompts (`quality.suite` `drafts`, 12 prompts, 61–300 tokens, wall time incl. cold TTFT):**
-    **37 tok/s** overall mean (**24.2–47.9 tok/s**) vs **20.0–20.7 tok/s** undrafted (~1.85x), with **40–48 tok/s** on
-    code/structured/JSON/math (Python 47.9, haiku+breakdown 45.3, JSON 42.0, math 40.4 / 39.8) and 24.2–31.4 tok/s on
-    short creative prose. 9/12 replies were byte-identical to undrafted (the 3 divergences are coherent late-reply FP
-    rounding tie-breaks after chars 411, 568, and 971).
-- **Preliminary quality suite checks (run `20261204-035636-dsv41-quality`, greedy, thinking off unless noted):**
+- **Longer replies & prefill:**
+  - **Steady-state thinking-on decode:** **65.0 tok/s** decode (**64.2 tok/s** end-to-end, 1,309 tokens in 20.4 s,
+    TTFT 0.26 s cached); **~59 tok/s** end-to-end on a 271-token reply (4.6 s wall).
+  - **Drafting speedup (`quality.suite` `drafts`, 12 prompts, 61–300 tokens, wall time incl. cold TTFT):** **37 tok/s**
+    overall mean (**24.2–47.9 tok/s**) vs **20.0–20.7 tok/s** undrafted (~1.85x), with **40–48 tok/s** on
+    code/structured/JSON/math (Python 47.9, haiku+breakdown 45.3, JSON 42.0, math 40.4 / 39.8). 9/12 replies were
+    byte-identical to undrafted (the 3 divergences are coherent late-reply FP rounding tie-breaks after chars 411, 568,
+    and 971).
+  - **Prompt prefill (6,489-token needle prompt, `prompt_rows = 1024`, BF16 `q.qlat` FlashMLA + 64-row EXL3):**
+    **166.5 tok/s** cold prefill (`38.97 s` TTFT, exact needle recall, `41.2 tok/s` decode); cached Turn 2 (`6,486`
+    resumed tokens) TTFT **0.34 s** (`42.4 tok/s` decode).
 
-| Check | Result | Notes |
-|---|---|---|
-| `streaming` | 4/4 (100%) | streamed equals non-streamed (text and token count) |
-| `stop` | 3/3 (100%) | stopped before stop string |
-| `thinking` | 10/10 (100%) | `reasoning_content` present, zero `<think>` leaks into `content` |
-| `copy` | 2/2 (100%) | byte-identical verbatim copy |
-| `max-tokens` | 3/3 (100%) | exact token cap and `finish_reason` |
-| `json` | 30/30 (100%) | all valid JSON |
-| `tools` | 58/60 (96.7%) | |
-| `ifeval` | 104/150 loose (69.3%), 96/150 strict | thinking off |
-| `gsm8k` | 243/250 (97.2%) | thinking off |
-| `mgsm` | 227/240 (94.6%) | 8 languages x 30, thinking off (`es` 30/30, `ru` 30/30, `de`/`ja`/`zh` 29/30) |
-| `mmlu` | 295/342 (86.3%) | 57 subjects x 6, thinking off |
-| `multiturn` (thinking on, `reasoning_effort: low`) | 8/8 (100%) | all 8 facts recalled across 6 turns; prompt cache resumed `21 -> 121 -> 287 -> 488 -> 703` tokens |
+### Quality suite (`dsv41-quality`, greedy)
 
-MATH-500, thinking-on IFEval/GSM8K, post-`84525b3cc` thinking-off `multiturn`, and decode/prefill ruler sweeps will be
-added under `evidence/` once the harness runs complete.
+Recorded in [`evidence/2026-12-04-dsv41-quality/`](evidence/2026-12-04-dsv41-quality/) (suite commit `b3b0ef38b8bc`):
+
+| Check | Thinking off | Thinking on | Notes |
+|---|---:|---:|---|
+| `gsm8k` | **243/250 (97.2%)** | **245/250 (98.0%)** | Thinking-on had 2 replies hit the 49,152-token reasoning cap (`[119, 162]`) |
+| `mgsm` | **227/240 (94.6%)** | — | 8 languages x 30 (`es` 30/30, `ru` 30/30, `de`/`ja`/`zh` 29/30, `bn` 28/30, `fr` 27/30, `sw` 25/30) |
+| `mmlu` | **295/342 (86.3%)** | — | 57 subjects x 6 |
+| `ifeval` | **104/150 (69.3%)** loose | **106/150 (70.7%)** loose | Strict: 96/150 off, 99/150 on (150 covered prompts) |
+| `tools` | **58/60 (96.7%)** | — | |
+| `json` | **30/30 (100.0%)** | — | All valid JSON |
+| `thinking` (harness) | — | **10/10 (100.0%)** | 10/10 right, 10/10 with `reasoning_content`, 0 leaks, 0 errors, 0 cut at 8,192 tokens |
+| `thinking` (behaviour) | **10/10 (100.0%)** | — | `reasoning_content` present, zero `<think>` leaks into `content` |
+| `streaming` | **4/4 (100.0%)** | — | Streamed equals non-streamed (text and token count) |
+| `stop` | **3/3 (100.0%)** | — | Stopped before stop string |
+| `copy` | **2/2 (100.0%)** | — | Byte-identical verbatim copy |
+| `max-tokens` | **3/3 (100.0%)** | — | Exact token cap and `finish_reason` |
+| `drafts` | **9/12 (75.0%)** | — | 37 tok/s drafted vs 20 tok/s undrafted; 3 late FP tie-breaks (chars 411–971) |
+| `multiturn` | 0/8 (pre-`84525b3cc`) | **8/8 (100.0%)** | Thinking-on (`reasoning_effort: low`) recalled all 8/8 facts across 6 turns (`21 -> 121 -> 287 -> 488 -> 703` cached); thinking-off hit the pre-`84525b3cc` `Reasoning Effort: Max` loop fixed in `84525b3cc` |
+
+`math500` in the thinking-off suite reached the 14,400 s check timeout before writing `math500.json`; all 8 preceding
+checks completed and are preserved in [`evidence/2026-12-04-dsv41-quality/suite/`](evidence/2026-12-04-dsv41-quality/suite/).
 
 ## Settings
 

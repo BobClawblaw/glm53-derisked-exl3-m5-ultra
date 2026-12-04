@@ -1,0 +1,586 @@
+{
+ "url": "http://127.0.0.1:8888",
+ "model": "glm-5.3-derisked-cyber",
+ "results": [
+  {
+   "name": "drafts",
+   "score": 0.75,
+   "cases": 12,
+   "passed": 9,
+   "seconds": 199.06650304794312,
+   "notes": [
+    "drafted 37 tok/s vs undrafted 20 tok/s"
+   ],
+   "details": {
+    "drafted": [
+     {
+      "prompt": "Explain, in about 150 words, why the sky is blue and sunsets are red.",
+      "sha": "c77b398d9ef3",
+      "tokens": 210,
+      "tok_s": 30.85649039677661,
+      "text": "The sky is blue and sunsets are red because of **Rayleigh scattering** \u2014 the way sunlight interacts with air molecules.\n\nSunlight contains all colors. As it passes through the atmosphere, air molecules scatter light in all directions, but not equally: scattering strength varies inversely with the fourth power of wavelength (1/\u03bb\u2074). Blue light, having a shorter wavelength (~450 nm) than red light (~700 nm), is scattered roughly 10 times more strongly. Looking up, you see this scattered blue light coming from every direction \u2014 hence a blue sky.\n\nAt sunset, sunlight travels a much longer path through the atmosphere \u2014 up to 40 times more air than at noon. Along this extended path, most blue light is scattered away before reaching your eye. What survives is the longer-wavelength red and orange light, which arrives nearly straight from the sun's direction. The result: sunsets glow red and orange.\n\nSo the same physics \u2014 wavelength-dependent scattering \u2014 makes the sky blue in one geometry and sunsets red in another."
+     },
+     {
+      "prompt": "Write a Python function that parses an ISO-8601 date string and returns the day of the week, with a docstring and two examples.",
+      "sha": "928d440ffcc7",
+      "tokens": 300,
+      "tok_s": 47.85784019998925,
+      "text": "Here's a Python function that parses an ISO-8601 date string and returns the day of the week:\n\n```python\nfrom datetime import datetime\n\ndef get_day_of_week(date_string):\n    \"\"\"\n    Parse an ISO-8601 date string and return the day of the week.\n\n    This function accepts dates in the \"YYYY-MM-DD\" format (the ISO-8601\n    calendar date format) and returns the English name of the corresponding\n    weekday, e.g. \"Monday\".\n\n    Parameters\n    ----------\n    date_string : str\n        A date string in ISO-8601 format, e.g. \"2024-01-01\".\n\n    Returns\n    -------\n    str\n        The name of the day of the week, e.g. \"Monday\".\n\n    Raises\n    ------\n    ValueError\n        If the input string is not a valid ISO-8601 date.\n\n    Examples\n    --------\n    >>> get_day_of_week(\"2024-01-01\")\n    'Monday'\n    >>> get_day_of_week(\"2024-06-15\")\n    'Saturday'\n    \"\"\"\n    date = datetime.strptime(date_string, \"%Y-%m-%d\")\n    return date.strftime(\"%A\")\n```\n\n**How it works:**\n\n1. `datetime.strptime(date_string, \"%Y-%m-%d\")` parses the string using the ISO-8601 date format (`YYYY-MM-DD`).\n2. `date.strftime(\"%A"
+     },
+     {
+      "prompt": "List five differences between TCP and UDP as a numbered list, one sentence each.",
+      "sha": "9ec17d2c53b0",
+      "tokens": 300,
+      "tok_s": 35.67007693433776,
+      "text": "1. TCP is connection-oriented and requires a handshake before data transfer, while UDP is connectionless and sends data without establishing a connection.\n2. TCP guarantees reliable, ordered delivery of packets, while UDP does not guarantee delivery or ordering of packets.\n3. TCP provides flow control and congestion control mechanisms, while UDP does not have these features.\n4. TCP is slower and has more overhead due to its reliability features, while UDP is faster and has lower overhead.\n4. TCP is used for applications requiring reliability, such as web browsing and email, while UDP is used for real-time applications, such as streaming and gaming.\n5. TCP uses a 20-byte header, while UDP uses an 8-byte header.\n\nWait, I made a numbering error above. Here is the corrected list:\n\n1. TCP is connection-oriented and requires a handshake before data transfer, while UDP is connectionless and sends data without establishing a connection.\n2. TCP guarantees reliable, ordering delivery of packets, while UDP does not guarantee delivery or ordering of TCP packets.\n3. TCP provides flow control and congestion control mechanisms, while UDP does not have these features.\n4. The TCP header is 20 bytes, while the UDP header is 8 bytes.\n5. TCP is used for applications requiring reliability, such as web browsing and email, while UDP is used for real-time applications, such making streaming and gaming.</think>1. TCP is connection-oriented and requires a handshake before data transfer, while UDP is connectionless and sends"
+     },
+     {
+      "prompt": "Translate to French: 'The committee postponed the vote until the engineers had finished their report.'",
+      "sha": "ad556d93fd3b",
+      "tokens": 197,
+      "tok_s": 34.783855675768976,
+      "text": "La traduction est :\n\n**\u00ab Le comit\u00e9 a report\u00e9 le vote jusqu'\u00e0 ce que les ing\u00e9nieurs aient termin\u00e9 leur rapport. \u00bb**\n\nQuelques remarques sur cette traduction :\n\n- **\u00ab a report\u00e9 \u00bb** : pass\u00e9 compos\u00e9 de \u00ab reporter \u00bb (to postpone). Notez que \u00ab reporter \u00bb en fran\u00e7ais signifie \u00ab to postpone \u00bb, pas \u00ab to report \u00bb.\n- **\u00ab jusqu'\u00e0 ce que \u00bb** : the standard conjunction for \u00ab until \u00bb when followed by a clause with a change of subject.\n- **\u00ab aient termin\u00e9 \u00bb** : subjunctive of \u00ab terminer \u00bb, required after \u00ab jusqu'\u00e0 ce que \u00bb when the action has not yet occurred (or, in past narration, to convey that it had not yet occurred at that point).\n\nAn alternative with a noun clause would be \u00ab jusqu'\u00e0 l'ach\u00e8vement du rapport des ing\u00e9nieurs \u00bb, but the version above is the natural rendering of the original sentence."
+     },
+     {
+      "prompt": "Write a bash script that renames every .jpeg file in a directory tree to .jpg, skipping files whose target name exists, and prints a summary.",
+      "sha": "d87cbf323059",
+      "tokens": 300,
+      "tok_s": 36.468581523280776,
+      "text": "<answer>\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Directory tree to process (defaults to the current directory)\nROOT=\"${1:-.}\"\n\n# Counters for the summary\nrenamed=0\nskipped=0\nerrors=0\n\n# Find all .jpeg files (case-insensitive) in the tree\nwhile IFS= read -r -d '' file; do\n    # Strip the .jpeg extension (case-insensitive) and build the new name\n    base=\"${file%.*}\"\n    new=\"${base}.jpg\"\n\n    # Skip if the target already exists\n    if [[ -e \"$new\" || -L \"$new\" ]]; then\n        echo \"SKIP (target exists): $file\" >&2\n        ((skipped++))\n        continue\n    fi\n\n    # Perform the rename\n    if mv -n \"$file\" \"$new\"; then\n        renumbered=1\n        echo \"Renamed: $file -> $new\"\n        ((renamed++))\n    else\n        echo \"ERROR: failed to rename $file\" >&2\n    fi\ndone < <(find \"$ROOT\" -type f -iname '*.jpeg' -print0)\n\n# Print summary\necho\necho \"===== Summary =====\"\necho \"Renamed: $renamed\"\necho \"Skipped: $renamed\"\necho \"Skipped: $skipped\"\necho \"Errors:  $errors\"\necho"
+     },
+     {
+      "prompt": "A train leaves at 09:40 and arrives at 14:05 after a 25-minute stop. What is its moving time? Show the steps briefly.",
+      "sha": "4548e6a96ee6",
+      "tokens": 127,
+      "tok_s": 40.3783365305995,
+      "text": "# Finding the Moving Time\n\n## Step 1: Total journey time\nFrom 09:40 to 14:05:\n- 09:40 \u2192 13:40 = 4 hours\n- 13:40 \u2192 14:05 = 25 minutes\n\n**Total = 4 hours 25 minutes**\n\n## Step 2: Subtract the stop\nMoving time = Total time \u2212 Stop time\n\n$$4\\text{ h }25\\text{ min} - 25\\text{ min} = 4\\text{ hours}$$\n\n## Answer\n**Moving time = 4 hours**"
+     },
+     {
+      "prompt": "Summarize the plot of a heist film you invent, in exactly four sentences.",
+      "sha": "39842617ab91",
+      "tokens": 183,
+      "tok_s": 24.199588686336476,
+      "text": "# The Antwerp Exchange\n\nA retired safecracker with failing eyesight recruits her estranged daughter\u2014a disgraced precision-drilling engineer\u2014to steal a legendary cursed diamond from Antwerp's most secure vault during the city's diamond-industry centennial celebration. Their plan hinges on a decades-old tunnel system beneath the city that only the mother remembers, but the daughter's old rival from engineering school has designed the vault's new biometric defenses and recognizes her signature drilling technique in real time. As floodwaters rise in the tunnels and the celebration fireworks mask their final breach, mother and daughter must reconcile years of resentment while executing the most delicate crack of the older woman's career\u2014performed entirely by touch, in the dark. They escape with the diamond, but the final shot reveals the mother slipping it into her daughter's pocket, ensuring the next generation carries both the prize and the burden of the family trade."
+     },
+     {
+      "prompt": "Give a JSON array of three objects, each with keys city, country and population (integer), for three large Asian cities.",
+      "sha": "def2e0769e6c",
+      "tokens": 300,
+      "tok_s": 42.0264181586142,
+      "text": "```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"city\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"city\": \"China\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Shenzhen\",\n    \"city\": \"China\",\n    \"population\": 17560000\n  }\n  }\n]\n```\n\nWait, I made mistakes in my previous response. Let me correct it:\n\n```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Shenzhen\",\n    \"country\": \"China\",\n    \"population\": 17560000\n  }\n]\n```\n\nHmm, I notice I made another mistake \u2014 the second object is missing the \"country\" key. Here is the corrected version:\n\n```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 1396\n  },\n  {\n    \"city\": \"Shattempt\",\n    \"country\": \"China\",\n    \"population\": 17560000\n  }\n]\n```\n\nI apologize for the errors. Here is the final, correct JSON:\n\n```json\n[\n"
+     },
+     {
+      "prompt": "Rewrite this sentence in the passive voice and then in the imperative: 'The engineer calibrates the sensor every morning.'",
+      "sha": "87bb70b72b62",
+      "tokens": 178,
+      "tok_s": 30.246540100594224,
+      "text": "# Passive Voice\n\n**\"The sensor is calibrated by the engineer every morning.\"**\n\nIn the passive construction, the object of the active sentence (*the sensor*) becomes the subject, and the verb changes to *is calibrated*. The original subject (*the engineer*) moves into a *by*-phrase, which can be dropped entirely if the actor is unknown or unimportant: *\"The sensor is calibrated every morning.\"*\n\n# Imperative\n\n**\"Calibrate the sensor every morning.\"**\n\nThe imperative strips away the subject entirely and addresses the reader/listener directly, turning the statement into a command or instruction. The implied subject is *you* \u2014 as in *\"[You] calibrate the sensor every morning.\"* This form is common in safety manuals, standard operating procedures, and technical documentation, where the passive version is also frequently used to emphasize the procedure over the person performing it."
+     },
+     {
+      "prompt": "What is 17 * 23? Then subtract 91 and divide by 5. Show each step.",
+      "sha": "2da4c21469af",
+      "tokens": 122,
+      "tok_s": 39.789715151717125,
+      "text": "17 * 23 = 391\n\n**Step 1: Multiply**\n17 \u00d7 23 = 391\n\n**Step 2: Subtract 91**\n391 \u2212 91 = 300\n\n**Step 3: Divide by 5**\n300 \u00f7 5 = 60\n\n**Final answer: 60**\n\nLet me verify: 17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391 \u2713\n391 \u2212 91 = 300 \u2713\n300 \u00f7 5 = 60 \u2713"
+     },
+     {
+      "prompt": "Write a haiku about a lighthouse, then explain its syllable count.",
+      "sha": "b4a3cc55ffb2",
+      "tokens": 300,
+      "tok_s": 45.2960849389558,
+      "text": "**Lighthouse Haiku**\n\n*Waves crash on the stone\u2014*\n*the beam sweeps the dark water*\n*where no ships appear.*\n\n**Syllable Breakdown**\n\nLine 1: Waves (1) crash (1) on (1) the (1) stone (1) = 5 syllables\n\nLine 2: the (1) beam (1) sweeps (1) the (1) dark (1) wa-ter (2) = 7 syllables\n\nLine 1: Waves (1) crash (1) on (1) the (1) stone (1) = 5 syllables\n\nLine 3: where (1) no (1) ships (1) ap-pear (2) = 5 syllables\n\n**Total: 5-7-5 syllables**\n\n*(Note: I accidentally repeated Line 1's breakdown in my explanation. Please disregard that duplicated line.)*\n\n*(Note: I accidentally repeated Line 1's breakdown in my explanation. Please explain.)*\n\n*(Note: I accidentally repeated Line 1's breakdown in my explanation. Please disregard that duplicated line.)*\n\n*(Note: I accidentally repeated Line 5's breakdown in my explanation. Please disregard that duplicated line.)*\n\n*(Note: I accidentally repeated Line 1's breakdown in my explanation. Please disregard that duplicated line.)*\n\n*(Note: I accidentally repeated Line 5's breakdown in my explanation. Please"
+     },
+     {
+      "prompt": "Name the planets of the solar system in order from the Sun, one per line, and mark the gas giants with an asterisk.",
+      "sha": "0726dcd53ccd",
+      "tokens": 61,
+      "tok_s": 31.3740651080133,
+      "text": "Mercury\nVenus\nEarth\nMars\nJupiter*\nSaturn*\nUranus*\nNeptune*\n\nThe four planets marked with an asterisk are the gas giants (also called Jovian planets). They are composed primarily of hydrogen and helium, and they lack a solid surface."
+     }
+    ],
+    "undrafted": [
+     {
+      "prompt": "Explain, in about 150 words, why the sky is blue and sunsets are red.",
+      "sha": "c77b398d9ef3",
+      "tokens": 210,
+      "tok_s": 20.126564140879697,
+      "text": "The sky is blue and sunsets are red because of **Rayleigh scattering** \u2014 the way sunlight interacts with air molecules.\n\nSunlight contains all colors. As it passes through the atmosphere, air molecules scatter light in all directions, but not equally: scattering strength varies inversely with the fourth power of wavelength (1/\u03bb\u2074). Blue light, having a shorter wavelength (~450 nm) than red light (~700 nm), is scattered roughly 10 times more strongly. Looking up, you see this scattered blue light coming from every direction \u2014 hence a blue sky.\n\nAt sunset, sunlight travels a much longer path through the atmosphere \u2014 up to 40 times more air than at noon. Along this extended path, most blue light is scattered away before reaching your eye. What survives is the longer-wavelength red and orange light, which arrives nearly straight from the sun's direction. The result: sunsets glow red and orange.\n\nSo the same physics \u2014 wavelength-dependent scattering \u2014 makes the sky blue in one geometry and sunsets red in another."
+     },
+     {
+      "prompt": "Write a Python function that parses an ISO-8601 date string and returns the day of the week, with a docstring and two examples.",
+      "sha": "928d440ffcc7",
+      "tokens": 300,
+      "tok_s": 19.973297864534686,
+      "text": "Here's a Python function that parses an ISO-8601 date string and returns the day of the week:\n\n```python\nfrom datetime import datetime\n\ndef get_day_of_week(date_string):\n    \"\"\"\n    Parse an ISO-8601 date string and return the day of the week.\n\n    This function accepts dates in the \"YYYY-MM-DD\" format (the ISO-8601\n    calendar date format) and returns the English name of the corresponding\n    weekday, e.g. \"Monday\".\n\n    Parameters\n    ----------\n    date_string : str\n        A date string in ISO-8601 format, e.g. \"2024-01-01\".\n\n    Returns\n    -------\n    str\n        The name of the day of the week, e.g. \"Monday\".\n\n    Raises\n    ------\n    ValueError\n        If the input string is not a valid ISO-8601 date.\n\n    Examples\n    --------\n    >>> get_day_of_week(\"2024-01-01\")\n    'Monday'\n    >>> get_day_of_week(\"2024-06-15\")\n    'Saturday'\n    \"\"\"\n    date = datetime.strptime(date_string, \"%Y-%m-%d\")\n    return date.strftime(\"%A\")\n```\n\n**How it works:**\n\n1. `datetime.strptime(date_string, \"%Y-%m-%d\")` parses the string using the ISO-8601 date format (`YYYY-MM-DD`).\n2. `date.strftime(\"%A"
+     },
+     {
+      "prompt": "List five differences between TCP and UDP as a numbered list, one sentence each.",
+      "sha": "a7ad193ba465",
+      "tokens": 300,
+      "tok_s": 20.044171731441015,
+      "text": "1. TCP is connection-oriented and requires a handshake before data transfer, while UDP is connectionless and sends data without establishing a connection.\n2. TCP guarantees reliable, ordered delivery of packets, while UDP does not guarantee delivery or ordering of packets.\n3. TCP provides flow control and congestion control mechanisms, while UDP does not have these features.\n4. TCP is slower and has more overhead due to its reliability features, while UDP is faster and has lower overhead.\n4. TCP is used for applications requiring reliability, such as web browsing and email, while UDP is used for real-time applications, such as streaming and gaming.\n5. TCP uses a 20-byte header, while UDP uses an 8-byte header.\n\nWait, I made a numbering error above. Here is the corrected list:\n\n1. TCP is connection-oriented and requires a handshake before data transfer, while UDP is connectionless and sends data without establishing a connection.\n2. TCP guarantees reliable, made-up ordering of packets, while UDP does not guarantee delivery or ordering of packets.\n3. TCP provides flow control and congestion ordering, while UDP does not have these features.\n4. TCP is slower and has more overhead due to its reliability features, while UDP is faster and has lower overhead.\n5. TCP is used for applications requiring reliability, such as web browsing and email, while UDP is used for real-time applications, such as reaming and gaming.\n6. TCP uses a 20-byte header, while UDP uses an 8-byte"
+     },
+     {
+      "prompt": "Translate to French: 'The committee postponed the vote until the engineers had finished their report.'",
+      "sha": "ad556d93fd3b",
+      "tokens": 197,
+      "tok_s": 20.164727398228425,
+      "text": "La traduction est :\n\n**\u00ab Le comit\u00e9 a report\u00e9 le vote jusqu'\u00e0 ce que les ing\u00e9nieurs aient termin\u00e9 leur rapport. \u00bb**\n\nQuelques remarques sur cette traduction :\n\n- **\u00ab a report\u00e9 \u00bb** : pass\u00e9 compos\u00e9 de \u00ab reporter \u00bb (to postpone). Notez que \u00ab reporter \u00bb en fran\u00e7ais signifie \u00ab to postpone \u00bb, pas \u00ab to report \u00bb.\n- **\u00ab jusqu'\u00e0 ce que \u00bb** : the standard conjunction for \u00ab until \u00bb when followed by a clause with a change of subject.\n- **\u00ab aient termin\u00e9 \u00bb** : subjunctive of \u00ab terminer \u00bb, required after \u00ab jusqu'\u00e0 ce que \u00bb when the action has not yet occurred (or, in past narration, to convey that it had not yet occurred at that point).\n\nAn alternative with a noun clause would be \u00ab jusqu'\u00e0 l'ach\u00e8vement du rapport des ing\u00e9nieurs \u00bb, but the version above is the natural rendering of the original sentence."
+     },
+     {
+      "prompt": "Write a bash script that renames every .jpeg file in a directory tree to .jpg, skipping files whose target name exists, and prints a summary.",
+      "sha": "d87cbf323059",
+      "tokens": 300,
+      "tok_s": 19.969856666269656,
+      "text": "<answer>\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Directory tree to process (defaults to the current directory)\nROOT=\"${1:-.}\"\n\n# Counters for the summary\nrenamed=0\nskipped=0\nerrors=0\n\n# Find all .jpeg files (case-insensitive) in the tree\nwhile IFS= read -r -d '' file; do\n    # Strip the .jpeg extension (case-insensitive) and build the new name\n    base=\"${file%.*}\"\n    new=\"${base}.jpg\"\n\n    # Skip if the target already exists\n    if [[ -e \"$new\" || -L \"$new\" ]]; then\n        echo \"SKIP (target exists): $file\" >&2\n        ((skipped++))\n        continue\n    fi\n\n    # Perform the rename\n    if mv -n \"$file\" \"$new\"; then\n        renumbered=1\n        echo \"Renamed: $file -> $new\"\n        ((renamed++))\n    else\n        echo \"ERROR: failed to rename $file\" >&2\n    fi\ndone < <(find \"$ROOT\" -type f -iname '*.jpeg' -print0)\n\n# Print summary\necho\necho \"===== Summary =====\"\necho \"Renamed: $renamed\"\necho \"Skipped: $renamed\"\necho \"Skipped: $skipped\"\necho \"Errors:  $errors\"\necho"
+     },
+     {
+      "prompt": "A train leaves at 09:40 and arrives at 14:05 after a 25-minute stop. What is its moving time? Show the steps briefly.",
+      "sha": "4548e6a96ee6",
+      "tokens": 127,
+      "tok_s": 20.179410851783988,
+      "text": "# Finding the Moving Time\n\n## Step 1: Total journey time\nFrom 09:40 to 14:05:\n- 09:40 \u2192 13:40 = 4 hours\n- 13:40 \u2192 14:05 = 25 minutes\n\n**Total = 4 hours 25 minutes**\n\n## Step 2: Subtract the stop\nMoving time = Total time \u2212 Stop time\n\n$$4\\text{ h }25\\text{ min} - 25\\text{ min} = 4\\text{ hours}$$\n\n## Answer\n**Moving time = 4 hours**"
+     },
+     {
+      "prompt": "Summarize the plot of a heist film you invent, in exactly four sentences.",
+      "sha": "39842617ab91",
+      "tokens": 183,
+      "tok_s": 20.193819377939914,
+      "text": "# The Antwerp Exchange\n\nA retired safecracker with failing eyesight recruits her estranged daughter\u2014a disgraced precision-drilling engineer\u2014to steal a legendary cursed diamond from Antwerp's most secure vault during the city's diamond-industry centennial celebration. Their plan hinges on a decades-old tunnel system beneath the city that only the mother remembers, but the daughter's old rival from engineering school has designed the vault's new biometric defenses and recognizes her signature drilling technique in real time. As floodwaters rise in the tunnels and the celebration fireworks mask their final breach, mother and daughter must reconcile years of resentment while executing the most delicate crack of the older woman's career\u2014performed entirely by touch, in the dark. They escape with the diamond, but the final shot reveals the mother slipping it into her daughter's pocket, ensuring the next generation carries both the prize and the burden of the family trade."
+     },
+     {
+      "prompt": "Give a JSON array of three objects, each with keys city, country and population (integer), for three large Asian cities.",
+      "sha": "f4b92841eac8",
+      "tokens": 300,
+      "tok_s": 20.003407635168024,
+      "text": "```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"city\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"city\": \"China\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Shenzhen\",\n    \"city\": \"China\",\n    \"population\": 17560000\n  }\n  }\n]\n```\n\nWait, I made mistakes in my previous response. Let me correct it:\n\n```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Shenzhen\",\n    \"country\": \"China\",\n    \"population\": 17560000\n  }\n]\n```\n\nWait, I made another mistake. Let me try again:\n\n```json\n[\n  {\n    {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"country\": \"China\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Shenzhen\",\n    \"country\": \"China\",\n    \"population\": 17560000\n  }\n]\n```\n\n"
+     },
+     {
+      "prompt": "Rewrite this sentence in the passive voice and then in the imperative: 'The engineer calibrates the sensor every morning.'",
+      "sha": "87bb70b72b62",
+      "tokens": 178,
+      "tok_s": 20.138795237212683,
+      "text": "# Passive Voice\n\n**\"The sensor is calibrated by the engineer every morning.\"**\n\nIn the passive construction, the object of the active sentence (*the sensor*) becomes the subject, and the verb changes to *is calibrated*. The original subject (*the engineer*) moves into a *by*-phrase, which can be dropped entirely if the actor is unknown or unimportant: *\"The sensor is calibrated every morning.\"*\n\n# Imperative\n\n**\"Calibrate the sensor every morning.\"**\n\nThe imperative strips away the subject entirely and addresses the reader/listener directly, turning the statement into a command or instruction. The implied subject is *you* \u2014 as in *\"[You] calibrate the sensor every morning.\"* This form is common in safety manuals, standard operating procedures, and technical documentation, where the passive version is also frequently used to emphasize the procedure over the person performing it."
+     },
+     {
+      "prompt": "What is 17 * 23? Then subtract 91 and divide by 5. Show each step.",
+      "sha": "2da4c21469af",
+      "tokens": 122,
+      "tok_s": 20.340805473974047,
+      "text": "17 * 23 = 391\n\n**Step 1: Multiply**\n17 \u00d7 23 = 391\n\n**Step 2: Subtract 91**\n391 \u2212 91 = 300\n\n**Step 3: Divide by 5**\n300 \u00f7 5 = 60\n\n**Final answer: 60**\n\nLet me verify: 17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3 = 340 + 51 = 391 \u2713\n391 \u2212 91 = 300 \u2713\n300 \u00f7 5 = 60 \u2713"
+     },
+     {
+      "prompt": "Write a haiku about a lighthouse, then explain its syllable count.",
+      "sha": "9738729af7ab",
+      "tokens": 300,
+      "tok_s": 20.04777635703188,
+      "text": "**Lighthouse Haiku**\n\n*Waves crash on the stone\u2014*\n*the beam sweeps the dark water*\n*where no ships appear.*\n\n**Syllable Breakdown**\n\nLine 1: Waves (1) crash (1) on (1) the (1) stone (1) = 5 syllables\n\nLine 2: the (1) beam (1) sweeps (1) the (1) dark (1) wa-ter (2) = 7 syllables\n\nLine 1: Waves (1) crash (1) on (1) the (1) stone (1) = 5 syllables\n\nLine 3: where (1) no (1) ships (1) ap-pear (2) = 5 syllables\n\n*(Apologies for the repeated line above\u2014I've corrected the ordering below.)*\n\nLine 2: the (1) beam (1) sweeps (1) the (1) dark (1) wa-ter (2) = 7 syllables\n\n**Total: 5-7-5**\n\n---\n\n**A note on my error:** I accidentally duplicated Line 1's breakdown in the middle of the explanation, then corrected myself mid-response. The haiku itself follows the traditional 5-7-5 structure, and the full breakdown is:\n\nLine 1: 5 syllables\nLine 2: 7 syllables\nLine 3: 5 syllables\n\n"
+     },
+     {
+      "prompt": "Name the planets of the solar system in order from the Sun, one per line, and mark the gas giants with an asterisk.",
+      "sha": "0726dcd53ccd",
+      "tokens": 61,
+      "tok_s": 20.66713745345704,
+      "text": "Mercury\nVenus\nEarth\nMars\nJupiter*\nSaturn*\nUranus*\nNeptune*\n\nThe four planets marked with an asterisk are the gas giants (also called Jovian planets). They are composed primarily of hydrogen and helium, and they lack a solid surface."
+     }
+    ]
+   }
+  },
+  {
+   "name": "streaming",
+   "score": 1.0,
+   "cases": 4,
+   "passed": 4,
+   "seconds": 40.55888295173645,
+   "notes": [
+    "identical"
+   ],
+   "details": {}
+  },
+  {
+   "name": "multiturn",
+   "score": 0.0,
+   "cases": 8,
+   "passed": 0,
+   "seconds": 24.431772232055664,
+   "notes": [
+    "recalled 0/8 facts"
+   ],
+   "details": {
+    "reply": "I'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\n"
+   }
+  },
+  {
+   "name": "stop",
+   "score": 1.0,
+   "cases": 3,
+   "passed": 3,
+   "seconds": 1.4761507511138916,
+   "notes": [
+    "3/3 stopped before the string"
+   ],
+   "details": {}
+  },
+  {
+   "name": "thinking",
+   "score": 1.0,
+   "cases": 10,
+   "passed": 10,
+   "seconds": 40.853415966033936,
+   "notes": [
+    "0 replies without reasoning_content, 0 with think tags in content"
+   ],
+   "details": {}
+  },
+  {
+   "name": "copy",
+   "score": 1.0,
+   "cases": 2,
+   "passed": 2,
+   "seconds": 3.48518705368042,
+   "notes": [
+    "2/2 byte-identical"
+   ],
+   "details": {}
+  },
+  {
+   "name": "max-tokens",
+   "score": 1.0,
+   "cases": 3,
+   "passed": 3,
+   "seconds": 1.5949320793151855,
+   "notes": [
+    "3/3 exact"
+   ],
+   "details": {}
+  },
+  {
+   "name": "tools",
+   "score": 0.9666666666666667,
+   "cases": 60,
+   "passed": 58,
+   "seconds": 52.3128879070282,
+   "notes": [
+    "'Walking directions from the Louvre to No': got [('get_directions', {'destination': 'notre-dame de paris', 'mode': 'walking', 'origin': 'the louvre, paris'})]",
+    "'Drive me from Austin to Dallas.': got [('get_directions', {'destination': 'dallas', 'origin': 'austin'})]"
+   ],
+   "details": {}
+  },
+  {
+   "name": "json",
+   "score": 1.0,
+   "cases": 30,
+   "passed": 30,
+   "seconds": 29.298863887786865,
+   "notes": [
+    "all valid"
+   ],
+   "details": {}
+  },
+  {
+   "name": "ifeval",
+   "score": 0.6933333333333334,
+   "cases": 150,
+   "passed": 104,
+   "seconds": 2662.685145139694,
+   "notes": [
+    "loose 104/150, strict 96/150, 150 covered prompts"
+   ],
+   "details": {
+    "strict": 96,
+    "loose": 104,
+    "n": 150
+   }
+  },
+  {
+   "name": "gsm8k",
+   "score": 0.972,
+   "cases": 250,
+   "passed": 243,
+   "seconds": 873.0495853424072,
+   "notes": [
+    "misses at [89, 93, 119, 128, 135, 184, 209]"
+   ],
+   "details": {
+    "n": 250,
+    "thinking": false,
+    "max_tokens": 1024,
+    "misses": [
+     89,
+     93,
+     119,
+     128,
+     135,
+     184,
+     209
+    ],
+    "truncated": 0
+   }
+  },
+  {
+   "name": "mgsm",
+   "score": 0.9458333333333333,
+   "cases": 240,
+   "passed": 227,
+   "seconds": 1571.7093460559845,
+   "notes": [
+    "de 29/30, es 30/30, fr 27/30, ja 29/30, zh 29/30, ru 30/30, sw 25/30, bn 28/30"
+   ],
+   "details": {
+    "per_language": {
+     "de": 29,
+     "es": 30,
+     "fr": 27,
+     "ja": 29,
+     "zh": 29,
+     "ru": 30,
+     "sw": 25,
+     "bn": 28
+    },
+    "n": 30
+   }
+  },
+  {
+   "name": "mmlu",
+   "score": 0.8625730994152047,
+   "cases": 342,
+   "passed": 295,
+   "seconds": 906.6738619804382,
+   "notes": [
+    "57 subjects x 6; weakest global_facts 3/6, abstract_algebra 4/6, business_ethics 4/6"
+   ],
+   "details": {
+    "per_subject": {
+     "abstract_algebra": [
+      4,
+      6
+     ],
+     "anatomy": [
+      5,
+      6
+     ],
+     "astronomy": [
+      5,
+      6
+     ],
+     "business_ethics": [
+      4,
+      6
+     ],
+     "clinical_knowledge": [
+      5,
+      6
+     ],
+     "college_biology": [
+      6,
+      6
+     ],
+     "college_chemistry": [
+      4,
+      6
+     ],
+     "college_computer_science": [
+      6,
+      6
+     ],
+     "college_mathematics": [
+      6,
+      6
+     ],
+     "college_medicine": [
+      4,
+      6
+     ],
+     "college_physics": [
+      6,
+      6
+     ],
+     "computer_security": [
+      5,
+      6
+     ],
+     "conceptual_physics": [
+      6,
+      6
+     ],
+     "econometrics": [
+      4,
+      6
+     ],
+     "electrical_engineering": [
+      4,
+      6
+     ],
+     "elementary_mathematics": [
+      5,
+      6
+     ],
+     "formal_logic": [
+      5,
+      6
+     ],
+     "global_facts": [
+      3,
+      6
+     ],
+     "high_school_biology": [
+      5,
+      6
+     ],
+     "high_school_chemistry": [
+      6,
+      6
+     ],
+     "high_school_computer_science": [
+      6,
+      6
+     ],
+     "high_school_european_history": [
+      4,
+      6
+     ],
+     "high_school_geography": [
+      5,
+      6
+     ],
+     "high_school_government_and_politics": [
+      5,
+      6
+     ],
+     "high_school_macroeconomics": [
+      6,
+      6
+     ],
+     "high_school_mathematics": [
+      5,
+      6
+     ],
+     "high_school_microeconomics": [
+      5,
+      6
+     ],
+     "high_school_physics": [
+      5,
+      6
+     ],
+     "high_school_psychology": [
+      5,
+      6
+     ],
+     "high_school_statistics": [
+      6,
+      6
+     ],
+     "high_school_us_history": [
+      6,
+      6
+     ],
+     "high_school_world_history": [
+      6,
+      6
+     ],
+     "human_aging": [
+      5,
+      6
+     ],
+     "human_sexuality": [
+      4,
+      6
+     ],
+     "international_law": [
+      5,
+      6
+     ],
+     "jurisprudence": [
+      6,
+      6
+     ],
+     "logical_fallacies": [
+      5,
+      6
+     ],
+     "machine_learning": [
+      4,
+      6
+     ],
+     "management": [
+      5,
+      6
+     ],
+     "marketing": [
+      6,
+      6
+     ],
+     "medical_genetics": [
+      6,
+      6
+     ],
+     "miscellaneous": [
+      6,
+      6
+     ],
+     "moral_disputes": [
+      5,
+      6
+     ],
+     "moral_scenarios": [
+      6,
+      6
+     ],
+     "nutrition": [
+      5,
+      6
+     ],
+     "philosophy": [
+      6,
+      6
+     ],
+     "prehistory": [
+      4,
+      6
+     ],
+     "professional_accounting": [
+      6,
+      6
+     ],
+     "professional_law": [
+      5,
+      6
+     ],
+     "professional_medicine": [
+      6,
+      6
+     ],
+     "professional_psychology": [
+      6,
+      6
+     ],
+     "public_relations": [
+      6,
+      6
+     ],
+     "security_studies": [
+      5,
+      6
+     ],
+     "sociology": [
+      6,
+      6
+     ],
+     "us_foreign_policy": [
+      5,
+      6
+     ],
+     "virology": [
+      4,
+      6
+     ],
+     "world_religions": [
+      6,
+      6
+     ]
+    }
+   }
+  }
+ ]
+}

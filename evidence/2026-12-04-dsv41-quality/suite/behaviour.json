@@ -1,0 +1,70 @@
+[
+ {
+  "name": "streaming",
+  "score": 1.0,
+  "cases": 4,
+  "passed": 4,
+  "seconds": 40.55888295173645,
+  "notes": [
+   "identical"
+  ],
+  "details": {}
+ },
+ {
+  "name": "multiturn",
+  "score": 0.0,
+  "cases": 8,
+  "passed": 0,
+  "seconds": 24.431772232055664,
+  "notes": [
+   "recalled 0/8 facts"
+  ],
+  "details": {
+   "reply": "I'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, but I Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\nI'm simple, butI Pistiile.\n\n"
+  }
+ },
+ {
+  "name": "stop",
+  "score": 1.0,
+  "cases": 3,
+  "passed": 3,
+  "seconds": 1.4761507511138916,
+  "notes": [
+   "3/3 stopped before the string"
+  ],
+  "details": {}
+ },
+ {
+  "name": "thinking",
+  "score": 1.0,
+  "cases": 10,
+  "passed": 10,
+  "seconds": 40.853415966033936,
+  "notes": [
+   "0 replies without reasoning_content, 0 with think tags in content"
+  ],
+  "details": {}
+ },
+ {
+  "name": "copy",
+  "score": 1.0,
+  "cases": 2,
+  "passed": 2,
+  "seconds": 3.48518705368042,
+  "notes": [
+   "2/2 byte-identical"
+  ],
+  "details": {}
+ },
+ {
+  "name": "max-tokens",
+  "score": 1.0,
+  "cases": 3,
+  "passed": 3,
+  "seconds": 1.5949320793151855,
+  "notes": [
+   "3/3 exact"
+  ],
+  "details": {}
+ }
+]

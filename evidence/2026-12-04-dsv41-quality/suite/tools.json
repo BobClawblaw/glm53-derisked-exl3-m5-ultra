@@ -1,0 +1,12 @@
+{
+ "name": "tools",
+ "score": 0.9666666666666667,
+ "cases": 60,
+ "passed": 58,
+ "seconds": 52.3128879070282,
+ "notes": [
+  "'Walking directions from the Louvre to No': got [('get_directions', {'destination': 'notre-dame de paris', 'mode': 'walking', 'origin': 'the louvre, paris'})]",
+  "'Drive me from Austin to Dallas.': got [('get_directions', {'destination': 'dallas', 'origin': 'austin'})]"
+ ],
+ "details": {}
+}

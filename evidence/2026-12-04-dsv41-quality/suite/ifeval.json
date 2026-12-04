@@ -1,0 +1,15 @@
+{
+ "name": "ifeval",
+ "score": 0.6933333333333334,
+ "cases": 150,
+ "passed": 104,
+ "seconds": 2662.685145139694,
+ "notes": [
+  "loose 104/150, strict 96/150, 150 covered prompts"
+ ],
+ "details": {
+  "strict": 96,
+  "loose": 104,
+  "n": 150
+ }
+}

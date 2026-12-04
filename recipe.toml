@@ -21,10 +21,10 @@ drafter_dir = ""                 # optional local drafter directory; empty resol
 
 [engine]
 # Single-Mac Metal EXL3 + M5 NAX FlashMLA + FP8 KV + DFlash2 branch on BobClawblaw/TensorFold
-# (based on upstream ashhart/TensorFold fabe4c2fb).
+# (based on upstream ashhart/TensorFold 2c4ea0592).
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "glm53-exl3-metal-single"
-tensorfold_sha = "6400206fdf19b4de98afbd319415a3e5285ba614"
+tensorfold_sha = "66f66383db9965a050476d2ed7c204399983941c"
 tensorfold_src = "~/github/Tensorfold"   # optional local checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
 zig_cpu = "native"                       # M5 Ultra host build; set "apple_m1" for portable Apple Silicon binaries
