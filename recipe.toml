@@ -24,7 +24,7 @@ drafter_dir = ""                 # optional local drafter directory; empty resol
 # (based on upstream ashhart/TensorFold fabe4c2fb).
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "glm53-exl3-metal-single"
-tensorfold_sha = "84525b3cc12789df925b5b04ab6afd36e8cb7c53"
+tensorfold_sha = "6400206fdf19b4de98afbd319415a3e5285ba614"
 tensorfold_src = "~/github/Tensorfold"   # optional local checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
 zig_cpu = "native"                       # M5 Ultra host build; set "apple_m1" for portable Apple Silicon binaries

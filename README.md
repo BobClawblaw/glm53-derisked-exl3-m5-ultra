@@ -13,7 +13,7 @@ experts, top-8) — on a **single 512 GB Apple M5 Ultra Mac Studio** with Tensor
 - **Drafter:** native Metal DFlash2 (`incoai/GLM-5.3-DFlash2`, Apache-2.0, 6 layers, block size 8, 6 hidden-state taps,
   CPU-resident BF16 candidate selector codebooks), proposing up to 7 tokens per step.
 - **Engine:** the [`glm53-exl3-metal-single`](https://github.com/BobClawblaw/TensorFold/tree/glm53-exl3-metal-single)
-  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `84525b3cc` (based on
+  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `6400206fd` (based on
   upstream [ashhart/TensorFold](https://github.com/ashhart/TensorFold) `fabe4c2fb`).
 - **API:** OpenAI-compatible (`/v1/chat/completions`, `/v1/models`) and Anthropic-compatible (`/v1/messages`) on port
   `8888`, model `glm-5.3-derisked-cyber`.
@@ -67,7 +67,7 @@ Other commands:
 |---|---|
 | `python3 -m mac validate` | checks `recipe.toml` + `local.toml` + env overrides without touching disk or network |
 | `python3 -m mac download` | downloads the pinned target EXL3 checkpoint and DFlash2 drafter (verifies DFlash2 SHA-256) |
-| `python3 -m mac build` | creates a detached worktree/clone at `84525b3cc` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
+| `python3 -m mac build` | creates a detached worktree/clone at `6400206fd` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
 | `python3 -m mac up` | checks wired ceiling + free memory, ensures weights & binary, starts the server and waits for `/v1/models` |
 | `python3 -m mac status` | prints pid, `iogpu.wired_limit_mb`, available memory, and served model IDs |
 | `python3 -m mac logs [-n 40]` | tails the server log |
@@ -85,7 +85,7 @@ PROFILE=reference python3 -m mac up
 ## What the TensorFold branch adds (`glm53-exl3-metal-single`)
 
 Upstream TensorFold's `glm_dsa` family (`fabe4c2fb`) runs GLM-5.3 in EXLR8 format across a two-Mac pair (`--speed-up`).
-The pinned branch (`84525b3cc`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
+The pinned branch (`6400206fd`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
 
 - **Zero-double-cache EXL3 shard loader (`weights_exl3.zig`):** opens the 49 `.safetensors` shards with `F_NOCACHE` and
   evicts stale file-cache pages via `msync`, streaming directly into Metal buffers so macOS never duplicates 392 GiB in
@@ -114,7 +114,7 @@ The pinned branch (`84525b3cc`) extends `families/glm_dsa` to serve HF EXL3 4 bp
 Measured on one **Mac Studio M5 Ultra (80-core GPU, 512 GB unified memory, macOS 27.2.1)** with `iogpu.wired_limit_mb=491520`,
 serving `Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw@2864dc21` + `incoai/GLM-5.3-DFlash2@8f02251d`,
 `--context 1048576 --parallel 2 --prompt-cache-gib 16 --temperature 0`, TensorFold `glm53-exl3-metal-single` (`3bcfd400d`,
-same forward/kernel path as `84525b3cc`):
+same forward/kernel path as `6400206fd`):
 
 - **Resident memory:** ~352 GiB RSS (68.8% of 512 GB) with 1M context x 2 streams and DFlash2 loaded.
 - **Single-stream decode speed (DFlash2 vs 20 tok/s undrafted):**
