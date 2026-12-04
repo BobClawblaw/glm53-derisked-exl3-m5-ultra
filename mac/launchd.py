@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -12,7 +13,7 @@ LABEL = "com.tensorfold.glm53-derisked-exl3"
 
 
 def plist(s: Settings, port: int, host: str = "0.0.0.0") -> str:
-    python = shutil.which("python3") or "/usr/bin/python3"
+    python = sys.executable or shutil.which("python3") or "/usr/bin/python3"
     env = {
         "PORT": str(port),
         "HOST": host,
@@ -40,6 +41,7 @@ def plist(s: Settings, port: int, host: str = "0.0.0.0") -> str:
 
 
 def write(s: Settings, port: int, host: str = "0.0.0.0") -> str:
+    s.cache.mkdir(parents=True, exist_ok=True)
     path = Path.home() / "Library" / "LaunchAgents" / f"{LABEL}.plist"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(plist(s, port, host))
