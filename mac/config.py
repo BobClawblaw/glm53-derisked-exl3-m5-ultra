@@ -61,7 +61,7 @@ class Settings:
     context: int = 1048576
     parallel: int = 2
     drafts: bool = True
-    thinking: bool = True
+    thinking: bool = False
     reasoning_effort: str = ""
     max_tokens: int = 32768
     thinking_reserve: int = 0
@@ -211,7 +211,7 @@ class Settings:
         eng = f"binary={self.binary}" if self.binary else f"build@{self.tensorfold_sha[:8]}"
         return (
             f"url={self.url} model={self.served_name} profile={self.profile} "
-            f"drafts={int(self.use_drafts)} context={self.context} parallel={self.parallel} "
+            f"drafts={int(self.use_drafts)} thinking={int(self.thinking)} context={self.context} parallel={self.parallel} "
             f"temp={self.temperature} core={self.core_quant} drafter_q={self.drafter_quant} "
             f"kv={'bf16' if self.kv_bf16 else 'fp8'} wired_limit={self.wired_limit_mb}MB "
             f"engine={eng}"

@@ -223,15 +223,17 @@ def status(s: Settings) -> str:
     return "\n".join(lines)
 
 
-def chat(s: Settings, prompt: str, max_tokens: int = 256, thinking: bool = True) -> str:
+def chat(s: Settings, prompt: str, max_tokens: int = 256, thinking: bool | None = None) -> str:
     body: dict = {
         "model": s.served_name,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
         "temperature": 0,
     }
-    if not thinking:
+    if thinking is False:
         body["chat_template_kwargs"] = {"enable_thinking": False, "reasoning_effort": "low"}
+    elif thinking is True:
+        body["chat_template_kwargs"] = {"enable_thinking": True}
     headers = {"Content-Type": "application/json"}
     if s.api_key:
         headers["Authorization"] = f"Bearer {s.api_key}"

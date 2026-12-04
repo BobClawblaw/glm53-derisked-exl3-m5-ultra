@@ -26,8 +26,13 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(args[args.index("--parallel") + 1], "4")
         self.assertIn("--drafter", args)
         self.assertNotIn("--no-drafts", args)
-        self.assertIn("--thinking", args)
+        self.assertIn("--no-thinking", args)
+        self.assertNotIn("--thinking", args)
         self.assertIn("--no-update-check", args)
+
+        think_on = config.load(Path("/nonexistent"), env={"THINKING": "true"})
+        self.assertIn("--thinking", think_on.serve_args())
+        self.assertNotIn("--no-thinking", think_on.serve_args())
 
         ref = config.load(Path("/nonexistent"), env={"PROFILE": "reference"})
         ref_args = ref.serve_args()

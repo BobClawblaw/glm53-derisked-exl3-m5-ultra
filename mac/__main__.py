@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("chat", help="send one prompt to the running server")
     c.add_argument("prompt")
     c.add_argument("--max-tokens", type=int, default=256)
-    c.add_argument("--no-thinking", action="store_true", help="close thinking with reasoning_effort=low")
+    c.add_argument("--thinking", action=argparse.BooleanOptionalAction, default=None, help="override server thinking default")
 
     sub.add_parser("validate", help="validate settings and print the resolved command without touching anything")
 
@@ -87,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd == "command":
             print(_fmt_command(s))
         elif a.cmd == "chat":
-            print(serve.chat(s, a.prompt, max_tokens=a.max_tokens, thinking=not a.no_thinking))
+            print(serve.chat(s, a.prompt, max_tokens=a.max_tokens, thinking=a.thinking))
         elif a.cmd == "launchd":
             print(launchd.write(s, a.port, host=a.host))
     except RuntimeError as exc:

@@ -13,6 +13,7 @@ port = 8888
 [serve]
 # parallel = 2
 # prompt_cache_gib = 16
-# reasoning_effort = "high"      # low | high | max
+# thinking = true                # enable reasoning by default (off by default in recipe.toml)
+# reasoning_effort = "high"      # low | high | max (applies when thinking = true)
 # loop_guard = true
 # wired_limit_mb = 471040        # set to 491520 if you run with 480 GiB wired ceiling, or 0 to skip check

@@ -22,8 +22,9 @@ jobs:
         run: python3 -m unittest discover -s tests -q
       - name: settings dry runs
         run: |
-          python3 -m mac validate | grep -q "model=glm-5.3-derisked-cyber profile=chat drafts=1 context=1048576 parallel=2 temp=0 core=int4 drafter_q=int4 kv=fp8 wired_limit=471040MB engine=build@3bcfd400"
+          python3 -m mac validate | grep -q "model=glm-5.3-derisked-cyber profile=chat drafts=1 thinking=0 context=1048576 parallel=2 temp=0 core=int4 drafter_q=int4 kv=fp8 wired_limit=471040MB engine=build@84525b3c"
           python3 -m mac validate | grep -q "url=http://127.0.0.1:8888"
+          THINKING=true python3 -m mac validate | grep -q "thinking=1"
           PROFILE=reference python3 -m mac validate | grep -q "drafts=0"
           CORE_QUANT=fp8 KV_BF16=true python3 -m mac validate | grep -q "GLM_CORE_QUANT=fp8 GLM_KV_BF16=1"
       - name: refusals

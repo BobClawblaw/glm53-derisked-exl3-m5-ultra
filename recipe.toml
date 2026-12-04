@@ -24,7 +24,7 @@ drafter_dir = ""                 # optional local drafter directory; empty resol
 # (based on upstream ashhart/TensorFold fabe4c2fb).
 tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
 tensorfold_branch = "glm53-exl3-metal-single"
-tensorfold_sha = "3bcfd400da47352082675a4497aae067baadeca6"
+tensorfold_sha = "84525b3cc12789df925b5b04ab6afd36e8cb7c53"
 tensorfold_src = "~/github/Tensorfold"   # optional local checkout; `build` adds a detached worktree under tf_cache
 zig = "~/.local/bin/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
 zig_cpu = "native"                       # M5 Ultra host build; set "apple_m1" for portable Apple Silicon binaries
@@ -41,8 +41,8 @@ profile = "chat"                 # chat (DFlash2 drafts) | reference (--no-draft
 context = 1048576                # full 1,048,576-token window (shared across streams; FP8 KV + indexer caches)
 parallel = 2                     # concurrent streams (up to 16 supported by engine; 2 fits comfortably in 512 GB)
 drafts = true                    # DFlash2 block-8 drafter (Apache-2.0); false serves undrafted
-thinking = true                  # GLM-5.3 is a reasoning model; requests may still pass reasoning_effort
-reasoning_effort = ""            # "" leaves template default (max); "low", "high", or "max"
+thinking = false                 # off by default (pairs with Reasoning Effort: Low); requests or THINKING=true can turn it on
+reasoning_effort = ""            # "" leaves template default (max when thinking on; low when off); "low", "high", or "max"
 max_tokens = 32768
 thinking_reserve = 0             # extra reasoning tokens beyond max_tokens when > 0
 loop_guard = false               # close verbatim reasoning loops when true
