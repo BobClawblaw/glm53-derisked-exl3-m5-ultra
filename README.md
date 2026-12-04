@@ -15,7 +15,7 @@ experts, top-8) — on a **single 512 GB Apple M5 Ultra Mac Studio** with Tensor
 - **Drafter:** native Metal DFlash2 (`incoai/GLM-5.3-DFlash2`, Apache-2.0, 6 layers, block size 8, 6 hidden-state taps,
   CPU-resident BF16 candidate selector codebooks), proposing up to 7 tokens per step.
 - **Engine:** the [`glm53-exl3-metal-single`](https://github.com/BobClawblaw/TensorFold/tree/glm53-exl3-metal-single)
-  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `f0f25c0cf` (based on
+  branch of [BobClawblaw/TensorFold](https://github.com/BobClawblaw/TensorFold), pinned at `e201df70a` (based on
   upstream [ashhart/TensorFold](https://github.com/ashhart/TensorFold) `2c4ea0592`).
 - **API:** OpenAI-compatible (`/v1/chat/completions`, `/v1/models`) and Anthropic-compatible (`/v1/messages`) on port
   `8888`, model `glm-5.3-derisked-cyber`.
@@ -69,7 +69,7 @@ Other commands:
 |---|---|
 | `python3 -m mac validate` | checks `recipe.toml` + `local.toml` + env overrides without touching disk or network |
 | `python3 -m mac download` | downloads the pinned target EXL3 checkpoint and DFlash2 drafter (verifies DFlash2 SHA-256) |
-| `python3 -m mac build` | creates a detached worktree/clone at `f0f25c0cf` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
+| `python3 -m mac build` | creates a detached worktree/clone at `e201df70a` under `tf_cache` and runs `zig build native -Doptimize=ReleaseFast` |
 | `python3 -m mac up` | checks wired ceiling + free memory, ensures weights & binary, starts the server and waits for `/v1/models` |
 | `python3 -m mac status` | prints pid, `iogpu.wired_limit_mb`, available memory, and served model IDs |
 | `python3 -m mac logs [-n 40]` | tails the server log |
@@ -87,7 +87,7 @@ PROFILE=reference python3 -m mac up
 ## What the TensorFold branch adds (`glm53-exl3-metal-single`)
 
 Upstream TensorFold's `glm_dsa` family (`2c4ea0592`) runs GLM-5.3 in EXLR8 format across a two-Mac pair (`--speed-up`).
-The pinned branch (`f0f25c0cf`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
+The pinned branch (`e201df70a`) extends `families/glm_dsa` to serve HF EXL3 4 bpw checkpoints natively on one 512 GB Mac:
 
 - **Zero-double-cache EXL3 shard loader (`weights_exl3.zig`):** opens the 49 `.safetensors` shards with `F_NOCACHE` and
   evicts stale file-cache pages via `msync`, streaming directly into Metal buffers so macOS never duplicates 392 GiB in
@@ -116,7 +116,7 @@ The pinned branch (`f0f25c0cf`) extends `families/glm_dsa` to serve HF EXL3 4 bp
 Measured on one **Mac Studio M5 Ultra (80-core GPU, 512 GB unified memory, macOS 27.2.1)** with `iogpu.wired_limit_mb=491520`,
 serving `Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw@2864dc21` + `incoai/GLM-5.3-DFlash2@8f02251d`,
 `--context 1048576 --parallel 2 --prompt-cache-gib 16 --temperature 0`, TensorFold `glm53-exl3-metal-single`
-(`6400206fd`, same forward/kernel path as `f0f25c0cf`). Full scrubbed JSON outputs live under
+(`6400206fd`, same forward/kernel path as `e201df70a`). Full scrubbed JSON outputs live under
 [`evidence/2026-12-04-dsv41-speed/`](evidence/2026-12-04-dsv41-speed/) and
 [`evidence/2026-12-04-dsv41-quality/`](evidence/2026-12-04-dsv41-quality/).
 
@@ -161,7 +161,9 @@ Recorded in [`evidence/2026-12-04-dsv41-quality/`](evidence/2026-12-04-dsv41-qua
 | `copy` | **2/2 (100.0%)** | — | Byte-identical verbatim copy |
 | `max-tokens` | **3/3 (100.0%)** | — | Exact token cap and `finish_reason` |
 | `drafts` | **9/12 (75.0%)** | — | 37 tok/s drafted vs 20 tok/s undrafted; 3 late FP tie-breaks (chars 411–971) |
-| `multiturn` | 0/8 (pre-`84525b3cc`) | **8/8 (100.0%)** | Thinking-on (`reasoning_effort: low`) recalled all 8/8 facts across 6 turns (`21 -> 121 -> 287 -> 488 -> 703` cached); thinking-off hit the pre-`84525b3cc` `Reasoning Effort: Max` loop fixed in `84525b3cc` |
+| `multiturn` | **8/8 (100.0%)** | **8/8 (100.0%)** | Verified on `e201df70a` ([`evidence/2026-12-04-verify-e201df70a/`](evidence/2026-12-04-verify-e201df70a/)): thinking-off now recalls 8/8 facts cleanly with `off_effort = "minimal"` |
+| `soak` (2 chats x 6 turns) | **12/12 (100.0%)** | — | 5.2k–5.3k prompts, 12/12 byte-identical vs alone, 12/12 resumed kept prompt state (`snap.restore()` + DFlash2 ring reset) |
+| `concurrent` (2 streams) | 7/12 (58.3%) | — | 2 streams together vs alone; 5 coherent FP rounding tie-breaks (batch-16 vs batch-8 NAX reduction order) |
 
 `math500` in the thinking-off suite reached the 14,400 s check timeout before writing `math500.json`; all 8 preceding
 checks completed and are preserved in [`evidence/2026-12-04-dsv41-quality/suite/`](evidence/2026-12-04-dsv41-quality/suite/).

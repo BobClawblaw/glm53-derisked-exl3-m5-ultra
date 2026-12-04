@@ -1,0 +1,525 @@
+{
+ "url": "http://127.0.0.1:8888",
+ "model": "glm-5.3-derisked-cyber",
+ "results": [
+  {
+   "name": "streaming",
+   "score": 1.0,
+   "cases": 4,
+   "passed": 4,
+   "seconds": 32.82513213157654,
+   "notes": [
+    "identical"
+   ],
+   "details": {}
+  },
+  {
+   "name": "multiturn",
+   "score": 1.0,
+   "cases": 8,
+   "passed": 8,
+   "seconds": 19.193351984024048,
+   "notes": [
+    "recalled 8/8 facts"
+   ],
+   "details": {
+    "reply": "- Odile\n- Lyon\n- Pistache, 7 years old\n- Luthier (violin repair)\n- 314\n- Montreal, 14 November"
+   }
+  },
+  {
+   "name": "stop",
+   "score": 1.0,
+   "cases": 3,
+   "passed": 3,
+   "seconds": 1.414888858795166,
+   "notes": [
+    "3/3 stopped before the string"
+   ],
+   "details": {}
+  },
+  {
+   "name": "thinking",
+   "score": 1.0,
+   "cases": 10,
+   "passed": 10,
+   "seconds": 41.476174116134644,
+   "notes": [
+    "0 replies without reasoning_content, 0 with think tags in content"
+   ],
+   "details": {}
+  },
+  {
+   "name": "copy",
+   "score": 1.0,
+   "cases": 2,
+   "passed": 2,
+   "seconds": 3.5101840496063232,
+   "notes": [
+    "2/2 byte-identical"
+   ],
+   "details": {}
+  },
+  {
+   "name": "max-tokens",
+   "score": 1.0,
+   "cases": 3,
+   "passed": 3,
+   "seconds": 1.527824878692627,
+   "notes": [
+    "3/3 exact"
+   ],
+   "details": {}
+  },
+  {
+   "name": "concurrent",
+   "score": 0.5833333333333334,
+   "cases": 12,
+   "passed": 7,
+   "seconds": 97.70589995384216,
+   "notes": [
+    "2 streams together vs alone"
+   ],
+   "details": {
+    "alone": [
+     {
+      "prompt": "Explain, in about 150 words, why the sky is blue and sunsets are red.",
+      "sha": "3efcc504a553",
+      "tokens": 215,
+      "tok_s": 35.08873764757021,
+      "text": "# Why the Sky Is Blue and Sunsets Are Red\n\nBoth phenomena result from **Rayleigh scattering**\u2014the scattering of sunlight by molecules in Earth's atmosphere.\n\nSunlight contains all colors of visible light, which travel as waves of different lengths. Air molecules are much smaller than these wavelengths, so they scatter short-wavelength light (blue and violet) far more effectively than long-wavelength light (red and orange)\u2014roughly 16 times more strongly.\n\n**Why the sky is blue:** As sunlight passes through the atmosphere, blue light is scattered in all directions, so it reaches our eyes from every part of the sky. (The sky isn't violet because the sun emits less violet light, some is absorbed in the upper atmosphere, and human eyes are less sensitive to violet.)\n\n**Why sunsets are red:** At sunset, sunlight travels a much longer path through the atmosphere. Along this extended path, nearly all the blue light is scattered away before reaching the observer. The remaining light is dominated by reds and oranges, which scatter least and survive the journey."
+     },
+     {
+      "prompt": "Write a Python function that parses an ISO-8601 date string and returns the day of the week, with a docstring and two examples.",
+      "sha": "407b49329394",
+      "tokens": 300,
+      "tok_s": 44.16825245084348,
+      "text": "```python\nfrom datetime import datetime\n\n\ndef day_of_week(iso_date: str) -> str:\n    \"\"\"\n    Parse an ISO-8601 date string and return the day of the week.\n\n    Parameters\n    ----------\n    iso_date : str\n        A date string in ISO-8601 format (e.g., \"2024-06-15\").\n        Full ISO-8601 date-times (e.g., \"2024-06-15T14:30:00\")\n        are also accepted.\n\n    Returns\n    -------\n    str\n        The English name of the weekday (e.g., \"Saturday\").\n\n    Raises\n    ------\n    ValueError\n        If the string is not a valid ISO-8601 date.\n\n    Examples\n    --------\n    >>> day_of_week(\"2024-06-15\")\n    'Saturday'\n    >>> day_of_week(\"2000-01-01\")\n    'Saturday'\n    \"\"\"\n    dt = datetime.fromisoformat(iso_date)\n    return dt.strftime(\"%A\")\n```\n\n**How it works:**\n\n- `datetime.fromisoformat()` (Python 3.7+) parses ISO-8601 strings, including dates with time components.\n- `strftime(\"%A\")` returns the full weekday name.\n- Invalid input raises `ValueError` automatically.\n\n**Example usage:**\n\n```python\n>>> day_of_week(\"2024-06-15\")\n'Saturday'\n>>> day_of_week(\"200"
+     },
+     {
+      "prompt": "List five differences between TCP and UDP as a numbered list, one sentence each.",
+      "sha": "fc92352cb020",
+      "tokens": 136,
+      "tok_s": 26.890087705680408,
+      "text": "1. TCP establishes a connection through a handshake process before data transfer, while UDP is connectionless and sends data without any setup.\n\n2. TCP guarantees reliable, ordered delivery of packets by retransmitting lost data, while UDP provides no guarantees about delivery or ordering.\n\n3. TCP performs flow and congestion control to regulate network traffic, while UDP transmits at a constant rate without such mechanisms.\n\n4. TCP has higher overhead due to its extensive headers and error-checking procedures, while UDP has minimal overhead with smaller headers.\n\n5. TCP is suited for applications requiring accuracy (like web browsing and email), while UDP suits speed-sensitive applications (like video streaming and online gaming)."
+     },
+     {
+      "prompt": "Translate to French: 'The committee postponed the vote until the engineers had finished their report.'",
+      "sha": "940e7bf25b5d",
+      "tokens": 90,
+      "tok_s": 41.78734697705853,
+      "text": "**Traduction :**\n\n\u00ab Le comit\u00e9 a report\u00e9 le vote jusqu'\u00e0 ce que les ing\u00e9nieurs aient termin\u00e9 leur rapport. \u00bb\n\n**Notes :**\n- *a report\u00e9* \u2014 pass\u00e9 compos\u00e9 de \u00ab reporter \u00bb (to postpone)\n- *jusqu'\u00e0 ce que... aient termin\u00e9* \u2014 the subjunctive is required after \u00ab jusqu'\u00e0 ce que \u00bb\n- *les ing\u00e9nieurs* \u2014 engineers"
+     },
+     {
+      "prompt": "Write a bash script that renames every .jpeg file in a directory tree to .jpg, skipping files whose target name exists, and prints a summary.",
+      "sha": "457fa913600e",
+      "tokens": 300,
+      "tok_s": 38.83948147220784,
+      "text": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nrenamed=0\nskipped=0\nscanned=0\n\n# Find all .jpeg files (case-insensitive) in the tree\nwhile IFS= read -r -d '' file; do\n    scanned=$((scanned + 1))\n    dir=$(dirname -- \"$file\")\n    base=$(basename -- \"$file\")\n    target=\"${dir}/${base%.jpeg}.jpg\"\n\n    if [[ -e \"$target\" ]]; then\n        echo \"SKIP (target exists): $file\"\n        skipped=$((skipped + 1))\n    else\n        mv -- \"$file\" \"$target\"\n        echo \"RENAMED: $file -> $target\"\n        renamed=$((renamed + 1))\n    fi\ndone < <(find . -type f -iname '*.jpeg' -print0)\n\necho\necho \"===== Summary =====\"\necho \"Files scanned: $scanned\"\necho \"Renamed:       $renamed\"\necho \"Skipped:       $skipped\"\n```\n\n**How it works:**\n\n- `find . -type f -iname '*.jpeg' -print0` locates every `.jpeg` file (also matches `.JPEG`) recursively, using NUL delimiters so filenames with spaces, newlines, or quotes are handled safely.\n- `${base%.jpeg}` strips the extension; we then append `.jpg`.\n- If the target already exists, the"
+     },
+     {
+      "prompt": "A train leaves at 09:40 and arrives at 14:05 after a 25-minute stop. What is its moving time? Show the steps briefly.",
+      "sha": "59c25c86c5d3",
+      "tokens": 62,
+      "tok_s": 32.6810434266468,
+      "text": "# Solution\n\n**Total journey time:**\n- 09:40 \u2192 14:05 = 4 hours 25 minutes\n\n**Subtract the stop:**\n- 4 h 25 min \u2212 25 min = **4 hours**\n\nThe train's moving time is **4 hours**."
+     },
+     {
+      "prompt": "Summarize the plot of a heist film you invent, in exactly four sentences.",
+      "sha": "6f4410be03e9",
+      "tokens": 214,
+      "tok_s": 26.199501398391433,
+      "text": "**The Clockwork Vault**\n\nA disgraced horologist named Mara discovers that her late father hid the blueprints for an uncrackable Zurich bank vault inside the gears of antique clocks he sold before his death, and she recruits a crew of thieves to steal them back from collectors scattered across Europe. As the team races a ruthless private-security magnate who wants the vault's secrets for himself, they realize the blueprints reveal the vault can only be opened during a rare planetary alignment occurring in just seventy-two hours. Betrayals mount when one crew member is revealed to be working for the magnate, but Mara anticipated the double-cross and fed him false blueprints, buying her team the time they need. In the climactic heist, Mara opens the vault using her father's hidden master key\u2014a watch he gave her as a child\u2014only to find it empty except for a letter revealing the \"treasure\" was never gold but evidence exposing the magnate's crimes, which she releases to the world as the crew vanishes into the celebrating streets below."
+     },
+     {
+      "prompt": "Give a JSON array of three objects, each with keys city, country and population (integer), for three large Asian cities.",
+      "sha": "d06d71d53757",
+      "tokens": 93,
+      "tok_s": 49.16453983775814,
+      "text": "```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"country\": \"China\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Delhi\",\n    \"country\": \"India\",\n    \"population\": 32900000\n  }\n]\n```"
+     },
+     {
+      "prompt": "Rewrite this sentence in the passive voice and then in the imperative: 'The engineer calibrates the sensor every morning.'",
+      "sha": "d7883fc8cd3a",
+      "tokens": 149,
+      "tok_s": 43.164665231223196,
+      "text": "# Passive Voice\n\n**\"The sensor is calibrated by the engineer every morning.\"**\n\n*Note: The object of the active sentence (the sensor) becomes the subject, and the verb changes to \"is calibrated.\"*\n\n# Imperative\n\n**\"Calibrate the sensor every morning.\"**\n\n*Note: The imperative drops the subject entirely and addresses the reader/listener directly, as if giving an instruction. The implied subject is \"you.\"*\n\n---\n\n**Quick comparison:**\n\n| Version | Sentence |\n|---|---|\n| Active (original) | The engineer calibrates the sensor every morning. |\n| Passive | The sensor is calibrated by the engineer every morning. |\n| Imperative | Calibrate the sensor every morning. |"
+     },
+     {
+      "prompt": "What is 17 * 23? Then subtract 91 and divide by 5. Show each step.",
+      "sha": "43f5ca2d1057",
+      "tokens": 92,
+      "tok_s": 48.71452774022652,
+      "text": "# Step-by-Step Calculation\n\n**Step 1: Multiply 17 \u00d7 23**\n\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3\n= 340 + 51\n= **391**\n\n**Step 2: Subtract 91**\n\n391 \u2212 91 = **300**\n\n**Step 3: Divide by 5**\n\n300 \u00f7 5 = **60**\n\n## Answer: **60**"
+     },
+     {
+      "prompt": "Write a haiku about a lighthouse, then explain its syllable count.",
+      "sha": "34935a85982a",
+      "tokens": 181,
+      "tok_s": 41.27231527133894,
+      "text": "# Lighthouse Haiku\n\n*Steadfast on the cliff*\n*Its beam sweeps the darkened sea*\n*Guiding ships safely*\n\n---\n\n## Syllable Breakdown\n\n**Line 1 (5 syllables):**\n- Stead\u00b7fast (2) + on (1) + the (1) + cliff (1) = **5**\n\n**Line 2 (7 syllables):**\n- Its (1) + beam (1) + sweeps (1) + the (1) + dark\u00b7ened (2) + sea (1) = **7**\n\n**Line 3 (5 syllables):**\n- Guid\u00b7ing (2) + ships (1) + safe\u00b7ly (2) = **5**\n\nThe haiku follows the traditional 5-7-5 structure, capturing the lighthouse's solitary vigil and its life-saving purpose."
+     },
+     {
+      "prompt": "Name the planets of the solar system in order from the Sun, one per line, and mark the gas giants with an asterisk.",
+      "sha": "376d60bd996f",
+      "tokens": 91,
+      "tok_s": 35.543441572971204,
+      "text": "Here are the planets in order from the Sun:\n\nMercury\nVenus\nEarth\nMars\nJupiter*\nSaturn*\nUranus*\nNeptune*\n\nThe four marked with an asterisk are the gas giants (Jupiter and Saturn) and ice giants (Uranus and Neptune). Strictly speaking, only Jupiter and Saturn are true gas giants, while Uranus and Neptune are classified as ice giants due to their different composition."
+     }
+    ],
+    "together": [
+     {
+      "prompt": "Explain, in about 150 words, why the sky is blue and sunsets are red.",
+      "sha": "3efcc504a553",
+      "tokens": 215,
+      "tok_s": 14.248910517217416,
+      "text": "# Why the Sky Is Blue and Sunsets Are Red\n\nBoth phenomena result from **Rayleigh scattering**\u2014the scattering of sunlight by molecules in Earth's atmosphere.\n\nSunlight contains all colors of visible light, which travel as waves of different lengths. Air molecules are much smaller than these wavelengths, so they scatter short-wavelength light (blue and violet) far more effectively than long-wavelength light (red and orange)\u2014roughly 16 times more strongly.\n\n**Why the sky is blue:** As sunlight passes through the atmosphere, blue light is scattered in all directions, so it reaches our eyes from every part of the sky. (The sky isn't violet because the sun emits less violet light, some is absorbed in the upper atmosphere, and human eyes are less sensitive to violet.)\n\n**Why sunsets are red:** At sunset, sunlight travels a much longer path through the atmosphere. Along this extended path, nearly all the blue light is scattered away before reaching the observer. The remaining light is dominated by reds and oranges, which scatter least and survive the journey."
+     },
+     {
+      "prompt": "Write a Python function that parses an ISO-8601 date string and returns the day of the week, with a docstring and two examples.",
+      "sha": "407b49329394",
+      "tokens": 300,
+      "tok_s": 23.821006890373614,
+      "text": "```python\nfrom datetime import datetime\n\n\ndef day_of_week(iso_date: str) -> str:\n    \"\"\"\n    Parse an ISO-8601 date string and return the day of the week.\n\n    Parameters\n    ----------\n    iso_date : str\n        A date string in ISO-8601 format (e.g., \"2024-06-15\").\n        Full ISO-8601 date-times (e.g., \"2024-06-15T14:30:00\")\n        are also accepted.\n\n    Returns\n    -------\n    str\n        The English name of the weekday (e.g., \"Saturday\").\n\n    Raises\n    ------\n    ValueError\n        If the string is not a valid ISO-8601 date.\n\n    Examples\n    --------\n    >>> day_of_week(\"2024-06-15\")\n    'Saturday'\n    >>> day_of_week(\"2000-01-01\")\n    'Saturday'\n    \"\"\"\n    dt = datetime.fromisoformat(iso_date)\n    return dt.strftime(\"%A\")\n```\n\n**How it works:**\n\n- `datetime.fromisoformat()` (Python 3.7+) parses ISO-8601 strings, including dates with time components.\n- `strftime(\"%A\")` returns the full weekday name.\n- Invalid input raises `ValueError` automatically.\n\n**Example usage:**\n\n```python\n>>> day_of_week(\"2024-06-15\")\n'Saturday'\n>>> day_of_week(\"200"
+     },
+     {
+      "prompt": "List five differences between TCP and UDP as a numbered list, one sentence each.",
+      "sha": "b9f3fe0da977",
+      "tokens": 147,
+      "tok_s": 19.29609560455899,
+      "text": "1. TCP establishes a connection through a handshake process before data transfer, while UDP is connectionless and sends data without any setup.\n\n2. TCP guarantees reliable, ordered delivery of packets by retransmitting lost data, while UDP provides no guarantees about delivery or ordering.\n\n3. TCP includes built-in error checking and correction mechanisms, while UDP only offers a basic checksum with no recovery of corrupted packets.\n\n4. TCP has higher overhead and latency due to its reliability features, while UDP is faster and more lightweight with minimal protocol overhead.\n\n5. TCP is suited for applications like web browsing, email, and file transfers where accuracy matters, while UDP is used for streaming, gaming, and VoIP where speed matters more than perfect delivery."
+     },
+     {
+      "prompt": "Translate to French: 'The committee postponed the vote until the engineers had finished their report.'",
+      "sha": "940e7bf25b5d",
+      "tokens": 90,
+      "tok_s": 33.464989659580766,
+      "text": "**Traduction :**\n\n\u00ab Le comit\u00e9 a report\u00e9 le vote jusqu'\u00e0 ce que les ing\u00e9nieurs aient termin\u00e9 leur rapport. \u00bb\n\n**Notes :**\n- *a report\u00e9* \u2014 pass\u00e9 compos\u00e9 de \u00ab reporter \u00bb (to postpone)\n- *jusqu'\u00e0 ce que... aient termin\u00e9* \u2014 the subjunctive is required after \u00ab jusqu'\u00e0 ce que \u00bb\n- *les ing\u00e9nieurs* \u2014 engineers"
+     },
+     {
+      "prompt": "Write a bash script that renames every .jpeg file in a directory tree to .jpg, skipping files whose target name exists, and prints a summary.",
+      "sha": "212e3257e631",
+      "tokens": 300,
+      "tok_s": 25.2243582287349,
+      "text": "```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nrenamed=0\nskipped=0\nerrors=0\n\nfind . -type f -name '*.jpeg' -print0 | while IFS= read -r -d '' src; do\n    dst=\"${src%.jpeg}.jpg\"\n\n    if [[ -e \"$dst\" ]]; then\n        echo \"SKIP (target exists): $src\"\n        skipped=$((skipped + 1))\n    elif mv -- \"$src\" \"$dst\" 2>/dev/null; then\n        echo \"RENAMED: $src -> $dst\"\n        renamed=$((renamed + 1))\n    else\n        echo \"ERROR: could not rename $src\" >&2\n        errors=$((errors + 1))\n    fi\ndone\n\necho \"----------------------------------------\"\necho \"Renamed: $renamed\"\necho \"Skipped (target exists): $skipped\"\necho \"Errors: $errors\"\n```\n\n**Caveat:** the `while` loop runs in a subshell (because of the pipe), so the counters printed at the end would be zero. Here's a corrected version using process substitution so the counters persist:\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\nrenamed=0\nskipped=0\nerrors=0\n\nwhile IFS= read -r -d '' src; do\n    dst=\"${src%.jpeg}.jpg\"\n\n"
+     },
+     {
+      "prompt": "A train leaves at 09:40 and arrives at 14:05 after a 25-minute stop. What is its moving time? Show the steps briefly.",
+      "sha": "59c25c86c5d3",
+      "tokens": 62,
+      "tok_s": 20.670717555419763,
+      "text": "# Solution\n\n**Total journey time:**\n- 09:40 \u2192 14:05 = 4 hours 25 minutes\n\n**Subtract the stop:**\n- 4 h 25 min \u2212 25 min = **4 hours**\n\nThe train's moving time is **4 hours**."
+     },
+     {
+      "prompt": "Summarize the plot of a heist film you invent, in exactly four sentences.",
+      "sha": "051967f77049",
+      "tokens": 217,
+      "tok_s": 13.683825321222933,
+      "text": "**The Clockwork Vault**\n\nA disgraced horologist named Mara discovers that her late father hid the blueprints for an uncrackable Zurich bank vault inside the gears of antique clocks he sold before his death, and she recruits a crew of fellow clockmakers-turned-con-artists to steal them back from collectors across Europe. As the team assembles the blueprints piece by piece, they realize the vault's designer\u2014her father's jealous former partner\u2014is racing them to the same clocks, having learned of the hidden plans through a mole in their crew. On the night of the heist, Mara uses her father's own clockwork mechanisms to slip through the vault's timing-based defenses, only to discover the vault's true contents: evidence that her father faked his death to escape the partner's threats, and a letter begging her forgiveness. In the final twist, Mara leaves the treasure behind, triggers the vault to seal itself forever, and walks out to find her father waiting at a caf\u00e9 across the street\u2014having finally outsmarted the partner who hunted him for decades."
+     },
+     {
+      "prompt": "Give a JSON array of three objects, each with keys city, country and population (integer), for three large Asian cities.",
+      "sha": "d06d71d53757",
+      "tokens": 93,
+      "tok_s": 44.14107956449313,
+      "text": "```json\n[\n  {\n    \"city\": \"Tokyo\",\n    \"country\": \"Japan\",\n    \"population\": 13960000\n  },\n  {\n    \"city\": \"Shanghai\",\n    \"country\": \"China\",\n    \"population\": 24870000\n  },\n  {\n    \"city\": \"Delhi\",\n    \"country\": \"India\",\n    \"population\": 32900000\n  }\n]\n```"
+     },
+     {
+      "prompt": "Rewrite this sentence in the passive voice and then in the imperative: 'The engineer calibrates the sensor every morning.'",
+      "sha": "d7883fc8cd3a",
+      "tokens": 149,
+      "tok_s": 22.28814468715572,
+      "text": "# Passive Voice\n\n**\"The sensor is calibrated by the engineer every morning.\"**\n\n*Note: The object of the active sentence (the sensor) becomes the subject, and the verb changes to \"is calibrated.\"*\n\n# Imperative\n\n**\"Calibrate the sensor every morning.\"**\n\n*Note: The imperative drops the subject entirely and addresses the reader/listener directly, as if giving an instruction. The implied subject is \"you.\"*\n\n---\n\n**Quick comparison:**\n\n| Version | Sentence |\n|---|---|\n| Active (original) | The engineer calibrates the sensor every morning. |\n| Passive | The sensor is calibrated by the engineer every morning. |\n| Imperative | Calibrate the sensor every morning. |"
+     },
+     {
+      "prompt": "What is 17 * 23? Then subtract 91 and divide by 5. Show each step.",
+      "sha": "43f5ca2d1057",
+      "tokens": 92,
+      "tok_s": 35.88811353985228,
+      "text": "# Step-by-Step Calculation\n\n**Step 1: Multiply 17 \u00d7 23**\n\n17 \u00d7 23 = 17 \u00d7 20 + 17 \u00d7 3\n= 340 + 51\n= **391**\n\n**Step 2: Subtract 91**\n\n391 \u2212 91 = **300**\n\n**Step 3: Divide by 5**\n\n300 \u00f7 5 = **60**\n\n## Answer: **60**"
+     },
+     {
+      "prompt": "Write a haiku about a lighthouse, then explain its syllable count.",
+      "sha": "8a3a6086eebc",
+      "tokens": 200,
+      "tok_s": 31.408898352914232,
+      "text": "# Lighthouse Haiku\n\n*Steadfast on the cliff*\n*Its beam sweeps the darkened sea*\n*Guiding ships safely*\n\n## Syllable Breakdown\n\n**Line 1: \"Steadfast on the cliff\"** \u2014 5 syllables\n- Stead-fast (2) + on (1) + the (1) + cliff (1) = 5\n\n**Line 2: \"Its beam sweeps the darkened sea\"** \u2014 7 syllables\n- Its (1) + beam (1) + sweeps (1) + the (1) + dark-ened (2) + sea (1) = 7\n\n**Line 3: \"Guiding ships safely\"** \u2014 5 syllables\n- Guid-ing (2) + ships (1) + safe-ly (2) = 5\n\nThe haiku follows the traditional 5-7-5 structure, totaling 17 syllables."
+     },
+     {
+      "prompt": "Name the planets of the solar system in order from the Sun, one per line, and mark the gas giants with an asterisk.",
+      "sha": "74e814d9fe73",
+      "tokens": 98,
+      "tok_s": 21.402506233477432,
+      "text": "Here are the planets in order from the Sun:\n\nMercury\nVenus\nEarth\nMars\nJupiter*\nSaturn*\nUranus*\nNeptune*\n\nThe four marked with an asterisk are the gas giants (Jupiter and Saturn) and ice giants (Uranus and Neptune). Strictly speaking, only Jupiter and Saturn are true gas giants, while Uranus and Neptune are classified as ice giants \u2014 but all four are often grouped together as the giant planets."
+     }
+    ]
+   }
+  },
+  {
+   "name": "soak",
+   "score": 1.0,
+   "cases": 12,
+   "passed": 12,
+   "seconds": 68.52693819999695,
+   "notes": [
+    "2 chats x 6 turns at once (5.2k-5.3k-token prompts): 12/12 equal to the same request alone, 0 errors, server answers after; 12/12 concurrent turns resumed a kept state"
+   ],
+   "details": {
+    "warm": [
+     {
+      "chat": 0,
+      "turn": 0,
+      "sha": "04b489ad7237",
+      "prompt": 5176,
+      "cached": 0,
+      "error": null
+     },
+     {
+      "chat": 1,
+      "turn": 0,
+      "sha": "5e45db1b8dbd",
+      "prompt": 5165,
+      "cached": 0,
+      "error": null
+     }
+    ],
+    "rounds": [
+     {
+      "round": 1,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 1,
+        "sha": "4ff140f76ed8",
+        "prompt": 5200,
+        "cached": 5173,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 1,
+        "sha": "4ff140f76ed8",
+        "prompt": 5189,
+        "cached": 5162,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 1,
+        "sha": "4ff140f76ed8",
+        "prompt": 5200,
+        "cached": 5197,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 1,
+        "sha": "4ff140f76ed8",
+        "prompt": 5189,
+        "cached": 5186,
+        "error": null
+       }
+      ]
+     },
+     {
+      "round": 2,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 2,
+        "sha": "f7356eeaf0be",
+        "prompt": 5224,
+        "cached": 5197,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 2,
+        "sha": "f7356eeaf0be",
+        "prompt": 5213,
+        "cached": 5186,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 2,
+        "sha": "f7356eeaf0be",
+        "prompt": 5224,
+        "cached": 5221,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 2,
+        "sha": "f7356eeaf0be",
+        "prompt": 5213,
+        "cached": 5210,
+        "error": null
+       }
+      ]
+     },
+     {
+      "round": 3,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 3,
+        "sha": "7b1218eeb5ad",
+        "prompt": 5250,
+        "cached": 5221,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 3,
+        "sha": "5e45db1b8dbd",
+        "prompt": 5239,
+        "cached": 5210,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 3,
+        "sha": "7b1218eeb5ad",
+        "prompt": 5250,
+        "cached": 5247,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 3,
+        "sha": "5e45db1b8dbd",
+        "prompt": 5239,
+        "cached": 5236,
+        "error": null
+       }
+      ]
+     },
+     {
+      "round": 4,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 4,
+        "sha": "79f5a01bafd8",
+        "prompt": 5274,
+        "cached": 5247,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 4,
+        "sha": "79f5a01bafd8",
+        "prompt": 5263,
+        "cached": 5236,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 4,
+        "sha": "79f5a01bafd8",
+        "prompt": 5274,
+        "cached": 5271,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 4,
+        "sha": "79f5a01bafd8",
+        "prompt": 5263,
+        "cached": 5260,
+        "error": null
+       }
+      ]
+     },
+     {
+      "round": 5,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 5,
+        "sha": "1863c2fc3be9",
+        "prompt": 5298,
+        "cached": 5271,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 5,
+        "sha": "1863c2fc3be9",
+        "prompt": 5287,
+        "cached": 5260,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 5,
+        "sha": "1863c2fc3be9",
+        "prompt": 5298,
+        "cached": 5295,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 5,
+        "sha": "1863c2fc3be9",
+        "prompt": 5287,
+        "cached": 5284,
+        "error": null
+       }
+      ]
+     },
+     {
+      "round": 6,
+      "together": [
+       {
+        "chat": 0,
+        "turn": 6,
+        "sha": "81e21a10e121",
+        "prompt": 5324,
+        "cached": 5295,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 6,
+        "sha": "2720fa50ce65",
+        "prompt": 5313,
+        "cached": 5284,
+        "error": null
+       }
+      ],
+      "alone": [
+       {
+        "chat": 0,
+        "turn": 6,
+        "sha": "81e21a10e121",
+        "prompt": 5324,
+        "cached": 5321,
+        "error": null
+       },
+       {
+        "chat": 1,
+        "turn": 6,
+        "sha": "2720fa50ce65",
+        "prompt": 5313,
+        "cached": 5310,
+        "error": null
+       }
+      ]
+     }
+    ],
+    "errors": []
+   }
+  }
+ ]
+}
