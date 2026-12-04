@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      MAC_LOCAL: none        # shipped defaults only, never a local.toml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: unit tests
+        run: python3 -m unittest discover -s tests -q
+      - name: settings dry runs
+        run: |
+          python3 -m mac validate | grep -q "model=glm-5.3-derisked-cyber profile=chat drafts=1 context=1048576 parallel=2 temp=0 core=int4 drafter_q=int4 kv=fp8 wired_limit=471040MB engine=build@3bcfd400"
+          python3 -m mac validate | grep -q "url=http://127.0.0.1:8888"
+          PROFILE=reference python3 -m mac validate | grep -q "drafts=0"
+          CORE_QUANT=fp8 KV_BF16=true python3 -m mac validate | grep -q "GLM_CORE_QUANT=fp8 GLM_KV_BF16=1"
+      - name: refusals
+        run: |
+          for bad in "TEMPERATURE=0.7" "CONTEXT=0" "CONTEXT=2000000" "PARALLEL=0" "PARALLEL=17" \
+                     "PROFILE=fast" "CORE_QUANT=q2" "EXTRA_ARGS=--speed-up link.toml" "EXTRA_ARGS=--vision"; do
+            if env $bad python3 -m mac validate >/dev/null 2>&1; then echo "accepted: $bad"; exit 1; fi
+          done
+      - name: pins are full commit hashes and sha256
+        run: |
+          python3 -c "
+          import tomllib
+          r = tomllib.load(open('recipe.toml', 'rb'))
+          assert len(r['model']['revision']) == 40
+          assert len(r['model']['dflash2_revision']) == 40
+          assert len(r['model']['dflash2_sha256']) == 64
+          assert len(r['engine']['tensorfold_sha']) == 40
+          "

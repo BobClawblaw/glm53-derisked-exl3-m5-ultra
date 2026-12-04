@@ -1,0 +1,19 @@
+This repository's own files (the mac/ orchestrator, recipe.toml, tests, launchd helper, and documentation) are
+licensed under the MIT License; see LICENSE.
+
+The inference engine built and served by this recipe is TensorFold (https://github.com/ashhart/TensorFold,
+Apache License 2.0, copyright the TensorFold contributors), extended on the `glm53-exl3-metal-single` branch of
+BobClawblaw/TensorFold (https://github.com/BobClawblaw/TensorFold/tree/glm53-exl3-metal-single) under the same
+Apache License 2.0; see LICENSES/Apache-2.0.txt.
+
+The default target checkpoint, Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw
+(https://huggingface.co/Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw), is an EXL3 quantization of
+Blackfrost-Research/GLM-5.3-DERISKED-BF16 (derived from Z.AI's GLM-5.3) distributed under the GLM-5.3 License
+(Copyright (c) 2026 Z.AI) and the Blackfrost-Research / Mia's AI Lab gated responsible-use terms. This recipe
+downloads the checkpoint directly from Hugging Face using your own account and token and never redistributes
+weights.
+
+The default speculative drafter, incoai/GLM-5.3-DFlash2
+(https://huggingface.co/incoai/GLM-5.3-DFlash2), is licensed under the Apache License 2.0. This recipe downloads
+it directly from Hugging Face at the pinned revision and verifies its SHA-256 without modifying or redistributing
+the weights.

@@ -1,0 +1,18 @@
+# This Mac's overrides of recipe.toml (copy to local.toml, which git ignores). Keys go in the same sections.
+
+[engine]
+# Point to an existing Zig 0.17.0 binary or a prebuilt tensorfold-native if you already built one:
+# zig = "~/.local/bin/zig"
+# tensorfold_src = "~/github/Tensorfold"
+# binary = "~/github/Tensorfold/zig-out/native/bin/tensorfold-native"
+
+[local]
+host = "127.0.0.1"               # 0.0.0.0 serves the LAN (set api_key unless the LAN is trusted)
+port = 8888
+
+[serve]
+# parallel = 2
+# prompt_cache_gib = 16
+# reasoning_effort = "high"      # low | high | max
+# loop_guard = true
+# wired_limit_mb = 471040        # set to 491520 if you run with 480 GiB wired ceiling, or 0 to skip check

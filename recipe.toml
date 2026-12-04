@@ -1,0 +1,62 @@
+# The recipe's defaults. `local.toml` next to this file overrides them for this Mac (copy local.example.toml); an
+# environment variable of the same name in upper case overrides both (PORT=8890 python3 -m mac up).
+
+[model]
+# Mia's AI Lab's EXL3 quantization of Blackfrost-Research/GLM-5.3-DERISKED-BF16 (full 78-layer GlmMoeDsaForCausalLM:
+# 4-bit mul1 EXL3 routed experts across layers 3-77, BF16 embedding, lm_head, attention, shared experts, dense layers,
+# router and norms; 420.4 GB / 391.6 GiB across 49 shards).
+# Gated repository (automatic grant after accepting terms on Hugging Face): `mac up` / `mac download` checks access
+# before downloading and requires HF_TOKEN or `hf auth login`.
+repo = "Mia-AiLab/GLM-5.3-DERISKED-Cyber-EXL3-4bpw"
+revision = "2864dc21a9ef890fae81f7b7b049c229101935cd"
+served_name = "glm-5.3-derisked-cyber"
+model_dir = ""                   # optional local checkpoint directory; empty resolves the pinned HF cache snapshot
+
+# IncoAI's DFlash2 speculative block drafter (6 layers, block_size=8, 6 hidden-state taps, Apache-2.0, 4.6 GB).
+# Downloaded automatically when drafts = true; skipped when drafts = false or profile = "reference".
+dflash2_repo = "incoai/GLM-5.3-DFlash2"
+dflash2_revision = "8f02251dc71a9da2053dfc15bfa293fbee5579b0"
+dflash2_sha256 = "3105f14043bef642baa49a7d533fdf0b8b2895737ec84b6305601da662656161"   # model.safetensors
+drafter_dir = ""                 # optional local drafter directory; empty resolves the pinned HF cache snapshot
+
+[engine]
+# Single-Mac Metal EXL3 + M5 NAX FlashMLA + FP8 KV + DFlash2 branch on BobClawblaw/TensorFold
+# (based on upstream ashhart/TensorFold fabe4c2fb).
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_branch = "glm53-exl3-metal-single"
+tensorfold_sha = "3bcfd400da47352082675a4497aae067baadeca6"
+tensorfold_src = "~/github/Tensorfold"   # optional local checkout; `build` adds a detached worktree under tf_cache
+zig = "~/.local/bin/zig"                 # Zig 0.17.0 (.zig-version in the checkout)
+zig_cpu = "native"                       # M5 Ultra host build; set "apple_m1" for portable Apple Silicon binaries
+binary = ""                              # optional prebuilt tensorfold-native to serve with instead of the pinned build
+
+[local]
+host = "127.0.0.1"
+port = 8888
+hf_cache = "~/.cache/huggingface"
+tf_cache = "~/.cache/tensorfold-glm53-derisked-exl3"
+
+[serve]
+profile = "chat"                 # chat (DFlash2 drafts) | reference (--no-drafts, undrafted reference)
+context = 1048576                # full 1,048,576-token window (shared across streams; FP8 KV + indexer caches)
+parallel = 2                     # concurrent streams (up to 16 supported by engine; 2 fits comfortably in 512 GB)
+drafts = true                    # DFlash2 block-8 drafter (Apache-2.0); false serves undrafted
+thinking = true                  # GLM-5.3 is a reasoning model; requests may still pass reasoning_effort
+reasoning_effort = ""            # "" leaves template default (max); "low", "high", or "max"
+max_tokens = 32768
+thinking_reserve = 0             # extra reasoning tokens beyond max_tokens when > 0
+loop_guard = false               # close verbatim reasoning loops when true
+temperature = "0"                # native glm_dsa EXL3 engine is greedy-only (must be "0")
+prompt_cache_gib = 16            # RAM budget for kept prompt states across turns
+core_quant = "int4"              # GLM_CORE_QUANT: load-time packing of BF16 core linears: int4 (tiled) | fp8 | bf16
+drafter_quant = "int4"           # GLM_DRAFTER_QUANT: load-time packing of DFlash2 linears: int4 | fp8 | bf16
+kv_bf16 = false                  # false: FP8 E4M3 KV (648 B/row) + indexer (132 B/row); true: GLM_KV_BF16=1
+keep_warm = 0                    # seconds to keep Metal residency warm between idle requests (0: engine default)
+dashboard = false
+api_key = ""
+extra_args = ""
+extra_env = ""
+# macOS GPU wired ceiling (sysctl iogpu.wired_limit_mb; 0 is macOS's default cap, too low for a ~352 GiB load).
+# `up` refuses to start below this ceiling and prints the `sudo sysctl` command (resets at reboot); 0 skips the check.
+wired_limit_mb = 471040          # 460 GiB minimum (491520 / 480 GiB also tested on 512 GB M5 Ultra)
+memory_margin_gib = 16           # minimum free headroom checked before launch (0 skips)
